@@ -1,0 +1,57 @@
+# `frdminc/fiefd` — Freedom Included Electronics Fleet (`-d`)
+
+> **Status (Wave 0 — Architecture Plan & Evaluation):** This repository currently holds the consolidation architecture, repository inventory, deduplication audit, VM-less host-native configuration design, per-project recommendations, and two non-Gemini frontier consult syntheses prior to executing code migrations.
+
+`fiefd` (**Freedom Included Electronics Fleet** + `-d`, provisionally *Declarative*) unifies our interrelated public developer tools, AI agent infrastructure, and declarative device fleet tooling around [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/djbclark/djbclark-ade) — giving hosts container-compose-like modularity, compile-time conflict proofs, and clean rollback **directly on the host OS without virtual machine overhead**, while preserving fast single-project **sparse checkouts** and clean **independent submodules** (on the [`frdminc/handqa`](https://github.com/frdminc/handqa) model).
+
+---
+
+## Architecture at a Glance
+
+```text
+frdminc/fiefd
+├── projects/     # Ring 1: Tightly coupled first-party subtrees (git filter-repo history preserved)
+├── modules/      # Ring 2: Minimal independent repos / submodules (handqa, narrowed ci-offload) + shared wire schemas
+├── packages/     # Internal Ring 1 shared libraries (fief-paseo-runtime, contract bindings)
+└── manifests/    # Ring 3 registry (topology.toml + protected fiefd-pin/<date> tags for patched vendor forks)
+                  #   + sparse-checkout cone profiles (manifests/profiles/*.toml)
+```
+
+- **Why keep Ring 3 forks in `manifests/topology.toml` instead of 20+ Git submodules?** Git's own `git-worktree` documentation warns that submodule support in linked worktrees is incomplete, and rebased upstream forks break naive SHA gitlinks. Ring 3 forks stay clean sibling clones tracked by non-force-pushed `fiefd-pin/<date>` tags, while Ring 2 reserves submodules strictly for genuine multi-consumer tools (`handqa`, narrowed `ci-offload`).
+- **Why VM-less host-native convergence (`tendcf` + Fief Capsules)?** Every template and symlink renders **at compile time** into digest-bound bytes inside a signed canonical RFC 8785 Goal File, validated device-side by `tendcf-validate` behind unforgeable owner consent, and converged by one engine (`CFEngine` — root `cf-execd` for system scope, unprivileged `cf-agent` under `~/.cfagent` for user scope).
+- **Strict Scope Exclusions:** `stayturgid`, site-specific / private overlays (`site-*`), MIT/SIPB Forgejo projects (`forgejo.mit.edu`), and private repositories stay strictly outside `frdminc/fiefd`.
+
+---
+
+## Sparse Checkout Quick Start (Single Subproject)
+
+Once Wave 2 subtree imports populate `projects/`:
+
+```bash
+git clone --filter=blob:none --no-checkout --sparse https://github.com/frdminc/fiefd.git
+git -C fiefd sparse-checkout set --cone projects/djbclark-ade packages/fief-paseo-runtime
+git -C fiefd checkout main
+```
+
+For linked worktrees, enable `git -C fiefd config extensions.worktreeConfig true` once so each worktree's `git sparse-checkout set --cone ...` remains isolated without touching sibling checkouts.
+
+---
+
+## Documentation Index
+
+| Document | Contents |
+|---|---|
+| [AGENTS.md](AGENTS.md) ([`CLAUDE.md`](CLAUDE.md)) | Agent entry point, exclusions, topology summary, sparse/worktree rules, and CI hygiene |
+| [docs/01-vision-and-git-topology.md](docs/01-vision-and-git-topology.md) | Vision, naming (`-d` options & PyPI/GitHub namespace checks), Git composition trade-offs, sparse-checkout design |
+| [docs/02-project-inventory-and-post-queue-state.md](docs/02-project-inventory-and-post-queue-state.md) | Full public repo inventory, exclusions, borderline repos, and post-plan / post-issue / post-PR target states |
+| [docs/03-deduplication-and-shared-submodules.md](docs/03-deduplication-and-shared-submodules.md) | Audited duplications vs. false friends, `handqa` extraction rubric, narrowed `ci-offload`, permissive wire schemas |
+| [docs/04-vmless-config-management.md](docs/04-vmless-config-management.md) | Soup-to-nuts VM-less "Docker without VMs" architecture, validator-held privilege, and minimal State-1 capsule scope |
+| [docs/05-project-change-recommendations-and-migration.md](docs/05-project-change-recommendations-and-migration.md) | Concrete per-project recommendations (`tendcf`, `djbclark-ade`, `aiuse`, `sudo-secretspec`, Android, `paseo`) & Waves 0–4 |
+| [docs/06-frontier-consults-and-open-questions.md](docs/06-frontier-consults-and-open-questions.md) | Provenance & synthesis of 2 non-Gemini frontier consults (Claude Fable 5.2 & Grok 4.7) + `/steps` decision queue |
+| [SECURITY.md](SECURITY.md) | Vulnerability reporting (GitHub Private Vulnerability Reporting) and repository trust boundaries |
+
+---
+
+## Licensing
+
+`frdminc/fiefd` is a multi-project consolidation workspace incorporating components under distinct open-source licenses (`GPL-3.0-or-later` for `tendcf` and `handqa`, `Apache-2.0` for `sudo-secretspec` and `ShizukuPlus`, `MIT` for `aiuse`). Code, schemas, and packages retain their directory-level `LICENSE` and SPDX headers (`LICENSES/` REUSE layout as projects migrate in Wave 1+).

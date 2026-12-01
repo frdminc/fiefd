@@ -1,0 +1,87 @@
+name: Lint
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions: {}
+
+jobs:
+  repo-hygiene:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Verify repository structure, symlinks, portability, and markdown links
+        run: |
+          python3 - <<'PY'
+          import os
+          import re
+          import sys
+          from pathlib import Path
+
+          root = Path(".").resolve()
+          errors = []
+
+          claude = root / "CLAUDE.md"
+          if not claude.is_symlink():
+              errors.append("CLAUDE.md must be a symlink to AGENTS.md")
+          elif os.readlink(claude) != "AGENTS.md":
+              errors.append(f"CLAUDE.md symlink target must be AGENTS.md, got {os.readlink(claude)!r}")
+
+          required = [
+              "README.md",
+              "AGENTS.md",
+              "SECURITY.md",
+              ".gitignore",
+              ".ignore",
+              ".github/CODEOWNERS",
+              "docs/01-vision-and-git-topology.md",
+              "docs/02-project-inventory-and-post-queue-state.md",
+              "docs/03-deduplication-and-shared-submodules.md",
+              "docs/04-vmless-config-management.md",
+              "docs/05-project-change-recommendations-and-migration.md",
+              "docs/06-frontier-consults-and-open-questions.md",
+          ]
+          for rel in required:
+              p = root / rel
+              if not p.is_file() or p.stat().st_size == 0:
+                  errors.append(f"Required file missing or empty: {rel}")
+
+          agents_lines = (root / "AGENTS.md").read_text(encoding="utf-8").splitlines()
+          if len(agents_lines) > 200:
+              errors.append(f"AGENTS.md exceeds 200-line ceiling ({len(agents_lines)} lines)")
+
+          local_user_re = re.compile(r"/Users/[A-Za-z0-9._-]+")
+          link_re = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
+          md_files = [root / "README.md", root / "AGENTS.md", root / "SECURITY.md", *sorted((root / "docs").glob("*.md"))]
+          for md in md_files:
+              if not md.is_file():
+                  continue
+              text = md.read_text(encoding="utf-8")
+              for m in local_user_re.finditer(text):
+                  errors.append(f"Non-portable local home path {m.group(0)!r} in {md.relative_to(root)}")
+              stripped = re.sub(r"```.*?```", "", text, flags=re.DOTALL)
+              for m in link_re.finditer(stripped):
+                  target = m.group(1).strip()
+                  if not target or target.startswith(("http://", "https://", "#", "mailto:", "file://")):
+                      continue
+                  path_part = target.split("#", 1)[0]
+                  if not path_part:
+                      continue
+                  resolved = (md.parent / path_part).resolve()
+                  if not resolved.exists():
+                      errors.append(f"Broken relative link in {md.relative_to(root)}: {target}")
+
+          if errors:
+              for err in errors:
+                  print(f"ERROR: {err}", file=sys.stderr)
+              sys.exit(1)
+          print(f"All checks passed across {len(md_files)} markdown files.")
+          PY

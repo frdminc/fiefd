@@ -1,0 +1,90 @@
+# 02 — Public Repository Inventory & Post-Plan / Post-Queue Target State
+
+## 1. Scope & Boundary Rules
+
+This inventory classifies active **public** `frdminc/*`, `djbclark/*`, and related ecosystem repositories against `START-HERE-djbclark-frdminc`, `gh repo list`, and local workspaces as of 2026-12-01.
+
+**Hard Exclusions (Out of `frdminc/fiefd` Scope):**
+1. **`stayturgid` and all operator-site repositories:** `djbclark/stayturgid` (deprecated in favor of `tendcf`) and all site overlays / private companion repositories (`site-*`) stay outside `fiefd` because they hold machine-specific inventories, host layouts, or private operator state.
+2. **MIT / SIPB / Athena projects:** Repositories canonical on `forgejo.mit.edu` (and their GitHub mirrors `nix-globalprotect`, `ci-image-plektra`) remain on MIT Forgejo.
+3. **Private repositories & unpatched historical third-party copies:** All private repositories (private applications, private configs/notes) and archived/unmodified historical copies remain strictly outside public `frdminc/fiefd`.
+
+---
+
+## 2. Repository Classification Table
+
+### Ring 1 — Native Monorepo Subtrees (`projects/<name>/`)
+
+First-party projects we originated that benefit from atomic refactoring:
+
+| Target Path in `fiefd` | Current Repo(s) | License | Role & Notes |
+|---|---|---|---|
+| `projects/djbclark-ade/` | `djbclark/djbclark-ade` (absorbs `djbclark/claude-orchestration-skills`, `frdminc/ops-djbclark`; archives `frdminc/warpbuild-pilot`) | Verify / SPDX | Agent orchestration, routing (`route_agent.py`), Paseo plugins, hooks, and skills (strip or separate MIT/SIPB-specific skills per Decision 7). Evolves toward a `tendcf` capsule (`djbclark/djbclark-ade#1177`). |
+| `projects/paseo-plugin-questions-please/` | `frdminc/paseo-plugin-questions-please` | Verify / SPDX | Paseo plugin surfacing agent questions/decisions; shares `packages/fief-paseo-runtime/`. |
+| `projects/paseo-runner/` | `frdminc/paseo-runner` | Verify / SPDX | Paseo script-pack button plugin (`docs/DESIGN.md`); shares `packages/fief-paseo-runtime/`. |
+| `projects/autojs6-typescript/` | `frdminc/autojs6-typescript` | Verify / SPDX | TypeScript + Rhino starter paired with `AutoJs6`. |
+| `projects/android-text-integrated-icons/` | `frdminc/android-text-integrated-icons` | Verify / SPDX | Android launcher icon generator CLI for fleet UI polish. |
+| `projects/tendcf/` *(Pending Wave 2 Ruling)* | `frdminc/tendcf` (already folded `frdminc/nix2cf`) | `GPL-3.0-or-later` | Core compiler, schemas (`v9`), CFEngine policy, `tendcf-validate`, `tendcf-agent`. Held for explicit operator ruling (Decision 1 in `docs/06`) due to `D46(9d)` pin-descent & human-review governance vs ADE merge cadence. |
+| `projects/aiuse/` *(Ring 1 vs Ring 2 Pending Ruling)* | `djbclark/aiuse` | `MIT` | Quota aggregation, pace/burn forecasting, and pool ranking CLI. Shares JSON contract with `route_agent.py`; has external PyPI/Homebrew consumers (`homebrew-aiuse`), fitting Ring 2 under strict rubric criteria (Decision 4 in `docs/06`). |
+
+*(Note on `tendcf`'s public-site pattern: `frdminc/tendcf#98` defines `tendcf-private-<site>` + optional `tendcf-public-<site>`. Generic reusable example site templates live in `tendcf/examples/site/`, whereas any specific operator's live public/private site repos remain external.)*
+
+### Ring 2 — Minimal Independent Modules & Shared Schemas (`modules/`)
+
+Only tools with genuine independent/external consumers or cross-language wire contracts:
+
+| Path / Repo | License | Origin & Consumers |
+|---|---|---|
+| `modules/handqa/` (`frdminc/handqa`) | **`GPL-3.0-or-later`** | Guided Android HITL QA harness (CLI, MCP, `overlay-app`). Existing standalone submodule consumed by `pkb-rocks/plektra`, `djbclark-ade`, and `tendcf`. Retains Python ADB target/`flock` helper (`handqa/runlock.py`). |
+| `modules/ci-offload/` (`frdminc/ci-offload`, Wave 1 extraction) | `MIT` or `Apache-2.0` *(operator relicensing OK)* | Narrowed shared CI offload scripts & reusable GitHub Action: unified `github-ci-run` + `ci-capacity-fallback` (`sudo-secretspec#26` / `djbclark-ade#76`). |
+| `modules/schemas/` *(or `frdminc/fief-schemas`)* | `Apache-2.0` / `MIT` | Pure JSON Schemas + conformance vectors (`append-ledger.v1`, `fleet-profile.v1`, `secretspec-manifest.v1`, `aiuse-quota.v1.8`) consumed across Python, Rust (`sudo-secretspec`), TypeScript, and Kotlin/Dart without code coupling or GPL contamination. |
+
+*(Standby Ring 1 repos kept standalone unless needed: `djbclark/bot-briefs` and `djbclark/upstream-watch` remain independent repos until they actually share build/runtime code with `djbclark-ade`.)*
+
+### Ring 3 — Patched Third-Party Forks (`manifests/topology.toml`, Sibling Checkouts)
+
+Maintained in `manifests/topology.toml` (with upstream remotes, `fiefd-pin/<date>` tags, and license tracking) rather than gitlink submodules:
+- **Core Fleet & Security Forks (`10`):** `frdminc/sudo-secretspec` (`Apache-2.0`, absorbing `djbclark/secretspec-sqlite`), `frdminc/ShizukuPlus` (`Apache-2.0`, absorbing `frdminc/ShizukuTendCF`; `Shizuku-API` archived), `frdminc/Obtainium` (`GPL-3.0`), `frdminc/AutoJs6`, `djbclark/core` -> `frdminc/cfengine-core`, `djbclark/libntech` -> `frdminc/libntech`, `frdminc/termux-packages`, `frdminc/bcfg3`.
+- **Agent Harness & Plugin Forks (`8`):** `frdminc/paseo`, `frdminc/paseo-plugins-omercnet`, `frdminc/paseo-plugins-gpambrozio`, `frdminc/paseo-baton`, `frdminc/paseo-session-recovery`, `frdminc/paseo-transcript-search`, `frdminc/CodexBar`, `djbclark/hermes-agent` -> `frdminc/hermes-agent`.
+- **Utility / Tooling Forks (`15`):** `frdminc/Graft`, `frdminc/rtk`, `frdminc/plocate-macos`, `frdminc/bottom`, `frdminc/cline`, `frdminc/litellm`, `frdminc/litellm-docs`, `frdminc/firecrawl`, `frdminc/crush`, `frdminc/orca`, `frdminc/coding_agent_account_manager`, `frdminc/openusage`, `frdminc/ralph-tui`, `frdminc/refined-antigravity-acp`, `frdminc/bb`, `frdminc/tgcli`, `frdminc/claude-code-mods`, `frdminc/KIRA`, `djbclark/pi-goal`. *(Forks whose patches merged upstream or that are dormant should be pruned from `manifests/topology.toml` during Wave 3.)*
+
+### Consolidate-Then-Archive & Borderline Candidates
+
+- **Consolidate & Archive (After verifying git commit reachability on the survivor):**
+  - `djbclark/secretspec-sqlite` -> fold issues `#1`–`#2` into `frdminc/sudo-secretspec`, then archive.
+  - `frdminc/ShizukuTendCF` -> finish porting delta + resolving `#26`/`#29`/`#30`/`#31`/`#44`/`#47` onto `frdminc/ShizukuPlus`, then archive.
+  - `djbclark/claude-orchestration-skills`, `frdminc/ops-djbclark`, `frdminc/warpbuild-pilot` -> fold any unique docs/skills into `djbclark-ade`, then archive.
+  - `frdminc/paseo-plugin-dann-workspace-accent` -> already disabled per `START-HERE`; leave archived/excluded.
+- **Borderline / Exclude by Default (Recommended Exclude, Decision 6 in `docs/06`):**
+  - Hardware & standalone apps: `djbclark/PalmChord`, `frdminc/ssmaxx-pub`, `frdminc/wristchess-phone`, `frdminc/wristchess-unihertz-titan-2-elite-mod`, `frdminc/physiboard`, `djbclark/plektra-djbclark` + `frdminc/plektra-test-evidence` (upstream is `pkb-rocks/plektra`, which already consumes `frdminc/handqa`), `djbclark/superbrain`, `frdminc/VESTI`, `djbclark/Thaw`, `frdminc/right-folder`, `djbclark/wastebin`, `frdminc/api-anything`, `frdminc/RevengeQuickSwitcher`, and legacy retired Herdr repos (`herdr*`, `paseo4herdr`, `collie`).
+
+---
+
+## 3. Post-Implementation-Plan & Post-Queue Target State Analysis
+
+Designing `fiefd` around today's snapshot alone would recreate overlap as projects ship their active queues:
+
+### 3.1 `frdminc/tendcf`
+- **Active Plans & Queues:** `docs/architecture/architecture-DEFINITIVE-v3.md` Stages 0–16; Schema `v9` (`user-gui` / `user-background` launchd domains) moving to `v10` (Android `profile` + `agent` id); open `PR #150` (`tools/tendcf_validate.py` Step 9 approval enforcement); open issues `#1`, `#2`, `#3`, `#71`, `#72`, `#93`, `#98`, `#110`, `#111`, `#137`. *(Note: `#63` workflow permissions lint and `#119` audit log are already **closed/shipped** baselines!)*
+- **Post-Queue Target State:** `tendcf compile` evaluates Nix modules (`D49` Nix-first) + YAML fixtures against `site.lock`, producing signed RFC 8785 Goal Files; pure-stdlib (`python3 -I -S`) `tendcf-validate` verifies signatures, diffs against approved baseline, presents plain-language review (`CLI` / `Textual` / Android `tendcf-agent`), projects `host_specific.json` to CFEngine, and ships `audit_log.py` JSONL spools over forced-command SSH (`D18`).
+- **Consolidation Impact:** `tendcf` IS the convergence engine for `fief` capsules once Schema `v11+` adds `file`/`symlink`/`package` domains and unprivileged `cf-agent` user scope.
+
+### 3.2 `djbclark/djbclark-ade`
+- **Active Plans & Queues:** `docs/setup-plan.md` (S1–S9); `docs/queue.md` Carried `#32` (one-step install/update), `#33` (Pi routing), `#35` (`ade-sched` Paseo schedule admission), `#36` (`models.dev` pricing), `#65`–`#73` (net resume, reviewer monitor, central non-blocking questions + A2UI, quota freshness, 3-box enforcement, auto re-handoff, Code Mode, no hard CI timeouts, pool pin verify), `#76` (`github-ci-run` / `bg`), `#82`, `#85`, `#92`, `#103`/`#104`, `#108`, `#116`, `#128`, `#130`, `#134`, `#135`; open `PRs #1178`, `#290`; open issues `#1177` (merge as `tendcf` module), `#1179`, `#1182`, `#1183`, `#1185`.
+- **Post-Queue Target State:** `djbclark-ade` sheds imperative installer/OS-scheduler plumbing (`ade-install`, `ade-update`, non-Paseo `ade_sched.py` backends) onto `tendcf` capsules, pulls quota/pricing cleanly from `aiuse`, offloads CI scripts via `modules/ci-offload`, and focuses strictly on **agent routing (`route_agent.py` — currently `4,905` lines), hooks, skills, and Paseo plugins**.
+
+### 3.3 `djbclark/aiuse`
+- **Active Plans & Queues:** `docs/next-options.md` (`#10` announce, `#11` thin MCP stdio, `#13`–`#16`), open `PR #64` (fence Pi/OpenAI cost estimates from cash authority) and `PR #66` (Gitleaks CI), draft `PR #32`, issues `#67` (per-provider metered budgets + fail-closed unknown `[budgets.*]`), `#68` (`--available` false-exhaustion fix), `#35`/`#36`.
+- **Post-Queue Target State:** Single authoritative quota, metered budget, and `models.dev` pricing CLI/MCP service (`schema 1.8+`), eliminating parallel normalization/pace/pricing code in `djbclark-ade` (`route_agent.py` calls `aiuse --available --json` instead of re-implementing quota math).
+
+### 3.4 `frdminc/sudo-secretspec` (+ `secretspec-sqlite`)
+- **Active Plans & Queues:** `0.21.1-sudo.12+`; `PRs #21` (Linux packaging), `#22` (fork security/CI pins), `#26` (macOS runner capacity fallback `#20`); open issues `#2`, `#3`, `#9` (`2.3–6.1s` `get` latency), `#10`, `#11`, `#14`/`#16` (append-only audit shipping/tip pin), `#15` (upstream SQLite provider), `#20`.
+- **Post-Queue Target State:** Fast resident broker (`#9` resolved), cross-platform macOS/Debian/NixOS secret mediation, encrypted backups, and append-only audit shipping matching the shared `append-ledger` wire schema. Remains **explicitly installed/managed outside `fief` capsule teardown** (`ADE` Order 12 & `sudo-secretspec` privilege boundary).
+
+### 3.5 Android Stack (`ShizukuPlus`, `ShizukuTendCF`, `Obtainium`, `AutoJs6`, `handqa`)
+- **Active Plans & Queues:** `ShizukuTendCF` rebase completion (`PR #44` `github-ci-run` portability, issues `#26`, `#29`, `#30`, `#31`, `#47`); `Obtainium` headless `FleetProfileActivity.kt` / `FLEET_PROFILE.md`; `AutoJs6` fleet profile hardening; `handqa` (`0.4.1+`) HITL overlay + MCP harness.
+- **Post-Queue Target State:** `ShizukuTendCF` merges cleanly into `ShizukuPlus` (with configurable/signed signer policy instead of hardcoded digests) and is archived; `ShizukuPlus`, `Obtainium`, `AutoJs6`, and `tendcf-agent` align on one shared `fleet-profile.v1` JSON schema while `handqa` owns the shared Python ADB lock/target helper.
+
+### 3.6 `paseo` & Paseo Plugins + `CodexBar` & CFEngine Forks
+- **Active Plans & Queues:** `frdminc/paseo` `PRs #8`–`#12` (Gitleaks, sidebar sync, workspace pin CLI, title locking) & Build 5 `paseo-nix`; `paseo-plugin-questions-please` `PR #1` (Decisions screen); `djbclark/core` `PRs #100–#103` & issues `#85`/`#88`/`#90`; `djbclark/libntech` `PRs #13–#15` & issues `#8`/`#10`/`#16`.
+- **Post-Queue Target State:** `paseo` plugins (`questions-please`, `paseo-runner`, `ade-*`) converge on `packages/fief-paseo-runtime/` + unified Queue `#67` Decisions UX; `cfengine-core` and `libntech` move to `frdminc/` with minimal tracked patch overlays.

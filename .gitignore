@@ -1,0 +1,18 @@
+# Local tooling / graph caches (graft/.cache embeds machine-local paths)
+/graft/
+/.trail/
+
+# Python / caches / editors
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.DS_Store
+
+# Machine-local secrets & device selectors
+.env
+.env.*
+!.env.example
+.adb-serial
