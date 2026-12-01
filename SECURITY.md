@@ -12,4 +12,4 @@ Please do **not** open public issues for suspected security vulnerabilities, cre
 
 `frdminc/fiefd` currently holds the consolidation architecture, deduplication analysis, shared-submodule plans, and VM-less host-native configuration specifications for the Freedom Included Electronics Fleet ecosystem. It does not store live inventories, host secrets, keys, or private site overlays.
 
-Security-sensitive runtime components referenced by this plan maintain their own advisories and verification boundaries (such as [`frdminc/sudo-secretspec`](https://github.com/frdminc/sudo-secretspec/security/advisories/new) for privilege-separated secret mediation and [`frdminc/tendcf`](https://github.com/frdminc/tendcf) for signed goal files and device-side consent validation).
+Security-sensitive runtime components referenced by this plan maintain their own repositories and verification boundaries (such as [`frdminc/sudo-secretspec`](https://github.com/frdminc/sudo-secretspec) for privilege-separated secret mediation and [`frdminc/tendcf`](https://github.com/frdminc/tendcf) for signed goal files and device-side consent validation).
