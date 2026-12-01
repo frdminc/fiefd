@@ -19,13 +19,12 @@ First-party projects we originated that benefit from atomic refactoring:
 
 | Target Path in `fiefd` | Current Repo(s) | License | Role & Notes |
 |---|---|---|---|
-| `projects/djbclark-ade/` | `djbclark/djbclark-ade` (absorbs `djbclark/claude-orchestration-skills`, `frdminc/ops-djbclark`; archives `frdminc/warpbuild-pilot`) | Verify / SPDX | Agent orchestration, routing (`route_agent.py`), Paseo plugins, hooks, and skills (strip or separate MIT/SIPB-specific skills per Decision 7). Evolves toward a `tendcf` capsule (`djbclark/djbclark-ade#1177`). |
+| `projects/djbclark-ade/` | `djbclark/djbclark-ade` (absorbs `djbclark/claude-orchestration-skills`, `frdminc/ops-djbclark`; archives `frdminc/warpbuild-pilot`) | Verify / SPDX | Agent orchestration, routing (`route_agent.py`), Paseo plugins, hooks, and skills (MIT/SIPB-specific skills `sipb-llm-bench` & `barnowl` move to `forgejo.mit.edu/djbclark/sipb-agent-skills` per Ruling 7, while generic Forgejo/CI skills remain). Evolves toward a `tendcf` capsule (`djbclark/djbclark-ade#1177`). |
 | `projects/paseo-plugin-questions-please/` | `frdminc/paseo-plugin-questions-please` | Verify / SPDX | Paseo plugin surfacing agent questions/decisions; shares `packages/fief-paseo-runtime/`. |
 | `projects/paseo-runner/` | `frdminc/paseo-runner` | Verify / SPDX | Paseo script-pack button plugin (`docs/DESIGN.md`); shares `packages/fief-paseo-runtime/`. |
 | `projects/autojs6-typescript/` | `frdminc/autojs6-typescript` | Verify / SPDX | TypeScript + Rhino starter paired with `AutoJs6`. |
 | `projects/android-text-integrated-icons/` | `frdminc/android-text-integrated-icons` | Verify / SPDX | Android launcher icon generator CLI for fleet UI polish. |
-| `projects/tendcf/` *(Pending Wave 2 Ruling)* | `frdminc/tendcf` (already folded `frdminc/nix2cf`) | `GPL-3.0-or-later` | Core compiler, schemas (`v9`), CFEngine policy, `tendcf-validate`, `tendcf-agent`. Held for explicit operator ruling (Decision 1 in `docs/06`) due to `D46(9d)` pin-descent & human-review governance vs ADE merge cadence. |
-| `projects/aiuse/` *(Ring 1 vs Ring 2 Pending Ruling)* | `djbclark/aiuse` | `MIT` | Quota aggregation, pace/burn forecasting, and pool ranking CLI. Shares JSON contract with `route_agent.py`; has external PyPI/Homebrew consumers (`homebrew-aiuse`), fitting Ring 2 under strict rubric criteria (Decision 4 in `docs/06`). |
+| `projects/tendcf/` *(Ruled Wave 2 Ring 1 Import, 2026-12-01)* | `frdminc/tendcf` (already folded `frdminc/nix2cf`) | `GPL-3.0-or-later` | Core compiler, schemas (`v9`), CFEngine policy, `tendcf-validate`, `tendcf-agent`. Ruled for Wave 2 import into `projects/tendcf/`, guarded by a path-scoped human-review ruleset on `schema/`, `tools/`, and `policy/` plus `site.lock` subtree-digest pinning (Ruling 1 in `docs/06`). |
 
 *(Note on `tendcf`'s public-site pattern: `frdminc/tendcf#98` defines `tendcf-private-<site>` + optional `tendcf-public-<site>`. Generic reusable example site templates live in `tendcf/examples/site/`, whereas any specific operator's live public/private site repos remain external.)*
 
@@ -36,6 +35,7 @@ Only tools with genuine independent/external consumers or cross-language wire co
 | Path / Repo | License | Origin & Consumers |
 |---|---|---|
 | `modules/handqa/` (`frdminc/handqa`) | **`GPL-3.0-or-later`** | Guided Android HITL QA harness (CLI, MCP, `overlay-app`). Existing standalone submodule consumed by `pkb-rocks/plektra`, `djbclark-ade`, and `tendcf`. Retains Python ADB target/`flock` helper (`handqa/runlock.py`). |
+| `modules/aiuse/` (`djbclark/aiuse` -> `frdminc/aiuse`, Ruled Ring 2 2026-12-01) | **`MIT`** | Quota aggregation, pace/burn forecasting, and pool ranking CLI/MCP server (`aiuse-quota.v1.8`). Moved to `frdminc/aiuse` (+ `frdminc/homebrew-aiuse`) as a standalone Ring 2 submodule for clean MIT tarball, PyPI, and Homebrew isolation (Ruling 4 in `docs/06`). |
 | `modules/ci-offload/` (`frdminc/ci-offload`, Wave 1 extraction) | `MIT` or `Apache-2.0` *(operator relicensing OK)* | Narrowed shared CI offload scripts & reusable GitHub Action: unified `github-ci-run` + `ci-capacity-fallback` (`sudo-secretspec#26` / `djbclark-ade#76`). |
 | `modules/schemas/` *(or `frdminc/fief-schemas`)* | `Apache-2.0` / `MIT` | Pure JSON Schemas + conformance vectors (`append-ledger.v1`, `fleet-profile.v1`, `secretspec-manifest.v1`, `aiuse-quota.v1.8`) consumed across Python, Rust (`sudo-secretspec`), TypeScript, and Kotlin/Dart without code coupling or GPL contamination. |
 
@@ -55,7 +55,7 @@ Maintained in `manifests/topology.toml` (with upstream remotes, `fiefd-pin/<date
   - `frdminc/ShizukuTendCF` -> finish porting delta + resolving `#26`/`#29`/`#30`/`#31`/`#44`/`#47` onto `frdminc/ShizukuPlus`, then archive.
   - `djbclark/claude-orchestration-skills`, `frdminc/ops-djbclark`, `frdminc/warpbuild-pilot` -> fold any unique docs/skills into `djbclark-ade`, then archive.
   - `frdminc/paseo-plugin-dann-workspace-accent` -> already disabled per `START-HERE`; leave archived/excluded.
-- **Borderline / Exclude by Default (Recommended Exclude, Decision 6 in `docs/06`):**
+- **Borderline / Excluded Repos (Ruled Excluded, 2026-12-01, Ruling 6 in `docs/06`):**
   - Hardware & standalone apps: `djbclark/PalmChord`, `frdminc/ssmaxx-pub`, `frdminc/wristchess-phone`, `frdminc/wristchess-unihertz-titan-2-elite-mod`, `frdminc/physiboard`, `djbclark/plektra-djbclark` + `frdminc/plektra-test-evidence` (upstream is `pkb-rocks/plektra`, which already consumes `frdminc/handqa`), `djbclark/superbrain`, `frdminc/VESTI`, `djbclark/Thaw`, `frdminc/right-folder`, `djbclark/wastebin`, `frdminc/api-anything`, `frdminc/RevengeQuickSwitcher`, and legacy retired Herdr repos (`herdr*`, `paseo4herdr`, `collie`).
 
 ---

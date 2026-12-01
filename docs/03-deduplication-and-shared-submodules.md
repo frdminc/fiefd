@@ -52,7 +52,7 @@ Direct cross-repository file inspection across active checkouts verified which o
 4. **License compatibility (`GPL-3.0-or-later` vs `Apache-2.0` vs `MIT`):** Never silently fold `GPL-3.0-or-later` code (`handqa`, `tendcf`, `Obtainium`) into an `Apache-2.0` or `MIT` module without an explicit copyright-holder relicensing decision and SPDX headers (`LICENSES/`).
 5. **Independent release cadence:** Worth maintaining its own CI, `SECURITY.md`, tags, and submodule SHA updates.
 
-**Rule of Thumb from Consults:** Do **not** spin up five new Python/Gradle repositories before multiple real importers switch. Extract **one** narrowed script/Action repo in Wave 1 (`ci-offload`), keep `handqa` independent, publish **permissive wire JSON schemas** where cross-language consumers (Rust, Kotlin, Python) need alignment, and hold further extractions until two real consumers exist.
+**Ruled Strategy (`2026-12-01`, Rulings 4 & 5 in `docs/06`):** Do **not** spin up five new Python/Gradle repositories before multiple real importers switch. Extract **one** narrowed script/Action repo in Wave 1 (`ci-offload`), keep `handqa` (`GPL-3.0-or-later`) and `frdminc/aiuse` (`MIT`) as Ring 2 standalone submodules, publish **permissive wire JSON schemas** (`Apache-2.0`/`MIT`) where cross-language consumers (Rust, Kotlin, Python) need alignment, relicense sole-authored extracted utility code to `Apache-2.0`/`MIT` case-by-case where Apache/MIT forks need it, and adopt REUSE `LICENSES/` across `fiefd`.
 
 ---
 

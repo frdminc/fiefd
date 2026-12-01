@@ -1,8 +1,8 @@
-# `frdminc/fiefd` — Freedom Included Electronics Fleet (`-d`)
+# `frdminc/fiefd` — Freedom Included Electronics Fleet, Declarative
 
-> **Status (Wave 0 — Architecture Plan & Evaluation):** This repository currently holds the consolidation architecture, repository inventory, deduplication audit, VM-less host-native configuration design, per-project recommendations, and two non-Gemini frontier consult syntheses prior to executing code migrations.
+> **Status (Wave 0 — Architecture Plan & Operator Rulings Settled 2026-12-01):** This repository holds the consolidation architecture, repository inventory, deduplication audit, VM-less host-native configuration design, per-project recommendations, two non-Gemini frontier consult syntheses, and all 10 settled `/steps` operator rulings prior to executing Waves 1–5.
 
-`fiefd` (**Freedom Included Electronics Fleet** + `-d`, provisionally *Declarative*) unifies our interrelated public developer tools, AI agent infrastructure, and declarative device fleet tooling around [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/djbclark/djbclark-ade) — giving hosts container-compose-like modularity, compile-time conflict proofs, and clean rollback **directly on the host OS without virtual machine overhead**, while preserving fast single-project **sparse checkouts** and clean **independent submodules** (on the [`frdminc/handqa`](https://github.com/frdminc/handqa) model).
+`fiefd` (**Freedom Included Electronics Fleet, Declarative** — CLI and PyPI package `fiefd`) unifies our interrelated public developer tools, AI agent infrastructure, and declarative device fleet tooling around [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/djbclark/djbclark-ade) — giving hosts container-compose-like modularity, compile-time conflict proofs, and clean rollback **directly on the host OS without virtual machine overhead**, while preserving fast single-project **sparse checkouts** and clean **independent submodules** (on the [`frdminc/handqa`](https://github.com/frdminc/handqa) model).
 
 ---
 
@@ -10,8 +10,8 @@
 
 ```text
 frdminc/fiefd
-├── projects/     # Ring 1: Tightly coupled first-party subtrees (git filter-repo history preserved)
-├── modules/      # Ring 2: Minimal independent repos / submodules (handqa, narrowed ci-offload) + shared wire schemas
+├── projects/     # Ring 1: Tightly coupled first-party subtrees (tendcf, djbclark-ade, Paseo plugins; git filter-repo history)
+├── modules/      # Ring 2: Minimal independent repos / submodules (handqa, aiuse, narrowed ci-offload) + shared wire schemas
 ├── packages/     # Internal Ring 1 shared libraries (fief-paseo-runtime, contract bindings)
 └── manifests/    # Ring 3 registry (topology.toml + protected fiefd-pin/<date> tags for patched vendor forks)
                   #   + sparse-checkout cone profiles (manifests/profiles/*.toml)
@@ -46,12 +46,12 @@ For linked worktrees, enable `git -C fiefd config extensions.worktreeConfig true
 | [docs/02-project-inventory-and-post-queue-state.md](docs/02-project-inventory-and-post-queue-state.md) | Full public repo inventory, exclusions, borderline repos, and post-plan / post-issue / post-PR target states |
 | [docs/03-deduplication-and-shared-submodules.md](docs/03-deduplication-and-shared-submodules.md) | Audited duplications vs. false friends, `handqa` extraction rubric, narrowed `ci-offload`, permissive wire schemas |
 | [docs/04-vmless-config-management.md](docs/04-vmless-config-management.md) | Soup-to-nuts VM-less "Docker without VMs" architecture, validator-held privilege, and minimal State-1 capsule scope |
-| [docs/05-project-change-recommendations-and-migration.md](docs/05-project-change-recommendations-and-migration.md) | Concrete per-project recommendations (`tendcf`, `djbclark-ade`, `aiuse`, `sudo-secretspec`, Android, `paseo`) & Waves 0–4 |
-| [docs/06-frontier-consults-and-open-questions.md](docs/06-frontier-consults-and-open-questions.md) | Provenance & synthesis of 2 non-Gemini frontier consults (Claude Fable 5.2 & Grok 4.7) + `/steps` decision queue |
+| [docs/05-project-change-recommendations-and-migration.md](docs/05-project-change-recommendations-and-migration.md) | Concrete per-project recommendations (`tendcf`, `djbclark-ade`, `aiuse`, `sudo-secretspec`, Android, `paseo`) & Waves 0–5 |
+| [docs/06-frontier-consults-and-open-questions.md](docs/06-frontier-consults-and-open-questions.md) | Provenance & synthesis of 2 non-Gemini frontier consults (Claude Fable 5.2 & Grok 4.7) + settled `/steps` rulings (`1`–`10`) |
 | [SECURITY.md](SECURITY.md) | Vulnerability reporting (GitHub Private Vulnerability Reporting) and repository trust boundaries |
 
 ---
 
 ## Licensing
 
-`frdminc/fiefd` is a multi-project consolidation workspace incorporating components under distinct open-source licenses (`GPL-3.0-or-later` for `tendcf` and `handqa`, `Apache-2.0` for `sudo-secretspec` and `ShizukuPlus`, `MIT` for `aiuse`). Code, schemas, and packages retain their directory-level `LICENSE` and SPDX headers (`LICENSES/` REUSE layout as projects migrate in Wave 1+).
+`frdminc/fiefd` is a multi-project consolidation workspace incorporating components under distinct open-source licenses (`GPL-3.0-or-later` for `tendcf` and `handqa`, `Apache-2.0` for `sudo-secretspec` and `ShizukuPlus`, `MIT` for `aiuse`). Code, schemas, and packages retain their directory-level `LICENSE` and SPDX headers (`LICENSES/` REUSE layout as projects migrate in Wave 1+, with sole-authored extracted utilities relicensed case-by-case to `Apache-2.0`/`MIT` where Apache/MIT forks require it). External PRs remain gated (`collaborators_only`) until Wave 5 ships a reusable read-only click-through Copyright Assignment Agreement assigning external contributions to **Freedom Included / Daniel Joseph Barnhart Clark**.

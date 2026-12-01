@@ -36,7 +36,7 @@ Rather than introducing a competing fourth authoring parser (`fief.module.toml`)
 ### 3.1 Logical Capsule Capabilities (Authoring View -> Compiled Goal Entries)
 
 1. **`requires` (Dependencies & External Brokers):**
-   - Declares required sibling capsules AND external system capabilities (`sudo-secretspec >= 0.21.1-sudo.12` as a **read-only version-checked `requires` token**, **NEVER** a capsule whose install/uninstall/`up`/`down` `fief` drives — respecting `ADE` Order 12 and `sudo-secretspec`'s own privilege-separation contract).
+   - Declares required sibling capsules AND external system capabilities (`sudo-secretspec >= 0.21.1-sudo.12` as a **read-only version-checked `requires` token**, **NEVER** a capsule whose install/uninstall/`up`/`down` `fiefd` drives — respecting `ADE` Order 12 and `sudo-secretspec`'s own privilege-separation contract).
 2. **`claims` (Compile-Time Uniqueness Proofs):**
    - Extends `tendcf` §4.1–4.2 (`ports`, `paths`, `unit-writers`, `provides`/`requires`) to **user-space symlink paths and unit prefixes**: if two capsules both declare `~/.local/bin/my-tool` or `org.example.ade-agent`, **`tendcf compile` aborts with exact conflicting source locations**.
 3. **`files` / `symlinks` (Two Explicit Modes — Never Silent Name-Binding):**
@@ -84,13 +84,13 @@ In `tendcf` §9.8, **privilege is validator-held, never proposer-set**. A `scope
   `~/.claude/settings.json` (hooks & permission allowlists), `~/.claude/hooks/`, `~/.local/bin/` (PATH shims), shell rc files (`~/.zshrc`, `~/.bashrc`, `~/.profile`), `~/.ssh/`, git config (`~/.gitconfig`, `~/.config/git/`), `~/Library/LaunchAgents/`, `~/.config/systemd/user/`, capsule secret-name declarations, and the `fiefd`/`tendcf` baseline & generation state directory itself!
 - **Unforgeable Consent Boundary:** If an AI agent can both edit the capsule repo and approve or overwrite `~/.local/state/fiefd/` as the same UID, approval is meaningless self-approval. User-scope enforcement MUST gate privileged/activation transitions behind an out-of-band check an ordinary user-UID agent cannot forge (e.g., Touch ID via `sudo-ask` or a root-owned baseline & approval ledger, with `ade-approval-window` explicitly prohibited from auto-approving `fief`/`tendcf` consent cards!).
 - **What User Scope Never Gives:** *User-scope convergence provides zero integrity guarantee against another malicious or buggy process already running as the same local OS user UID* (unlike a root-owned system boundary or OS sandbox).
-- **Daily-Driver Workstation Posture:** Activating enforcement (even at user scope) on an operator's daily-driver workstation amends `tendcf` §12 B6 sub 2 (`dry-run` only) and therefore waits for an explicit operator ruling (`docs/06` Decision 3).
+- **Daily-Driver Workstation Posture (Ruled 2026-12-01, Ruling 3 in `docs/06`):** First validate the minimal State-1 dry-run & enforced user-scope capsule on a macOS canary VM; immediately after the canary VM passes, amend `tendcf` §12 B6 sub 2 to permit Touch-ID-consented unprivileged `cf-agent` user-scope apply on the daily-driver Mac.
 
 ### 4.2 Consented `adopt`, `rollback`, & `down` (Closing Unconsented Mutation Holes)
-1. **No Unconsented `fief adopt`:** Live interactive tools (GUI settings, `~/.codex/config.toml`) mutate files on disk. Owned keys are restored and logged (`extra_entry`); unowned keys are reported (never silently clobbered). `fief adopt` may ONLY generate a redacted, secret-scanned diff patch into private site storage — **refusing privileged paths by default and never auto-committing to a public repo** — which then must traverse the normal `compile -> sign -> validate` review path. Any domain tolerating live adoptable drift stays explicitly `not-yet-migrated`.
+1. **No Unconsented `fiefd adopt`:** Live interactive tools (GUI settings, `~/.codex/config.toml`) mutate files on disk. Owned keys are restored and logged (`extra_entry`); unowned keys are reported (never silently clobbered). `fiefd adopt` may ONLY generate a redacted, secret-scanned diff patch into private site storage — **refusing privileged paths by default and never auto-committing to a public repo** — which then must traverse the normal `compile -> sign -> validate` review path. Any domain tolerating live adoptable drift stays explicitly `not-yet-migrated`.
 2. **Pre-Apply Auto-Revert vs. Signed Rollback / `down`:**
    - *Mid-activation auto-revert:* Permitted ONLY inside a single uncommitted activation transaction *before* `doctor` passes and the baseline advances.
-   - *Post-apply rollback (`fief rollback`) & Teardown (`fief disable` / `fief down`):* Moving backward across a `schema_version` bump is forbidden (`D46(9d)` roll-forward only). Returning to an older configuration or removing a capsule MUST ship as a **new signed release** using **`state: "absent"` tombstones** (`tendcf` §9.8) with its own approval record!
+   - *Post-apply rollback (`fiefd rollback`) & Teardown (`fiefd disable` / `fiefd down`):* Moving backward across a `schema_version` bump is forbidden (`D46(9d)` roll-forward only). Returning to an older configuration or removing a capsule MUST ship as a **new signed release** using **`state: "absent"` tombstones** (`tendcf` §9.8) with its own approval record!
    - *Generation Copy Rule:* Generation trees use digest-addressed IDs (`sha256` of rendered tree), re-verified immediately before flip, using APFS `clonefile` / Linux reflink or full copy fallback — **never hardlinks** (shared inodes violate generation immutability).
 
 ---
@@ -103,7 +103,7 @@ Attempting to land Schema `v11+`, unprivileged `cf-agent`, multi-OS adapters, `a
    - **Scope:** Exactly ONE user-scope capsule (`djbclark-ade` symlink/hook links) on macOS arm64 only (explicitly refuse non-darwin in Stage 1 rather than faking universal platform maps).
    - **Capabilities:** Symlink destination collision detection in compiler + digest-verified staging directory + `managed-links.tsv` ownership ledger + read-only `doctor`.
    - **Deferred to State 2:** Replacing `djbclark-ade/bin/ade_sched.py` (`4,503` lines) OS scheduler backends, Linux `systemd --user` & Android Termux/runit adapters, and `owned-keys` JSON template merging.
-   - **Deferred to State 3:** Redacted private-site `fief adopt` workflow, multi-host capsule inventory, and Linux `Landlock` / `seccomp` capsule wrappers.
+   - **Deferred to State 3:** Redacted private-site `fiefd adopt` workflow, multi-host capsule inventory, and Linux `Landlock` / `seccomp` capsule wrappers.
    - **Schema Sequencing:** `tendcf` `v9` is current (`launchd` domains), `v10` is reserved for Android `profile` + `agent` id, so capsule `file`/`symlink` user-scope entries target **Schema `v11+`** with full §9.9 two-frontier-review validation before validator code ships.
 
 ---

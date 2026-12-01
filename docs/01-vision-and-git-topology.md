@@ -11,15 +11,15 @@ Across our public `frdminc/*` and personal-account repositories, ~15 active firs
 
 ---
 
-## 2. Naming: `fiefd` — *Freedom Included Electronics Fleet* + `-d`
+## 2. Naming: `fiefd` — *Freedom Included Electronics Fleet, Declarative*
 
-The repository and overarching platform are named **`frdminc/fiefd`**, anchored on **Freedom Included Electronics Fleet** (preserving the `frdminc` — *Freedom Included* — identity across macOS, Linux, and unrooted Android hardware).
+The repository, CLI command, and PyPI package are ruled (`2026-12-01`) as **`fiefd`**, expanding **`frdminc/fiefd`** as **Freedom Included Electronics Fleet, Declarative** (preserving the `frdminc` — *Freedom Included* — identity across macOS, Linux, and unrooted Android hardware).
 
-Seven candidate meanings for the trailing **`-d`** remain open for operator choice (captured for `/steps` in [06-frontier-consults-and-open-questions.md](06-frontier-consults-and-open-questions.md)), alongside an important namespace check: **`fief-dev/fief`** (`717★`) already exists on GitHub and **`fief` is taken on PyPI**, whereas **`fiefd`** is free on PyPI.
+Seven candidate meanings for **`-d`** were evaluated in [06-frontier-consults-and-open-questions.md](06-frontier-consults-and-open-questions.md), alongside a namespace check: **`fief-dev/fief`** (`717★`) already exists on GitHub and **`fief` is taken on PyPI**, whereas **`fiefd`** is free on PyPI.
 
-| Candidate Expansion | Semantics | Evaluation |
+| Candidate Expansion | Semantics | Evaluation & Ruling |
 |---|---|---|
-| **Declarative** (`... Fleet, Declarative`) | Emphasizes declarative module/goal-file convergence (`fiefd`). | **Recommended.** Strongest semantic fit for `tendcf` + `djbclark-ade` modules without implying a non-existent resident daemon off Android (`tendcf` D45). |
+| **Declarative** (`... Fleet, Declarative`) | Emphasizes declarative module/goal-file convergence (`fiefd`). | **Ruled Adopted (2026-12-01).** CLI and PyPI package both named `fiefd`; matches `tendcf` + `djbclark-ade` modules without implying a non-existent resident daemon off Android (`tendcf` D45). |
 | **Distribution** (`... Fleet Distribution`) | Frames `fiefd` as a curated software and configuration distribution. | Fits the monorepo + host-native capsules well, though slightly ambitious at Wave 0. |
 | **Daemon** (`... Fleet Daemon` / Unix `-d`) | Classic Unix `-d` convention echoing `cf-execd` / `systemd`. | Familiar to sysadmins, but tensions `tendcf` D45 ("no daemon besides CFEngine off Android"). |
 | **Deployment** (`... Fleet Deployment`) | Focuses on signed release & convergence rollout. | Narrow for standalone developer CLI tools (`aiuse`, `handqa`). |
@@ -48,10 +48,10 @@ Six multi-project Git strategies were evaluated against four constraints: **C1**
 Following our frontier consults (`docs/06`), we simplify the topology to **avoid submodule sprawl inside linked worktrees** (`git-worktree` `BUGS` warning) and **avoid creating premature multi-repo overhead**:
 
 ```text
-frdminc/fiefd (Wave 0 planning repo -> Ring 1 hub; per-directory REUSE/SPDX LICENSES/)
+frdminc/fiefd (Wave 0 planning repo -> Ring 1 hub; REUSE/SPDX LICENSES/)
 ├── AGENTS.md, CLAUDE.md -> AGENTS.md, README.md, SECURITY.md
 ├── bin/
-│   └── fief                      # Stdlib sparse-profile & workspace helper (Wave 1+)
+│   └── fiefd                     # Stdlib sparse-profile & workspace helper (Wave 1+)
 ├── manifests/
 │   ├── topology.toml             # Ring 1/2/3 catalog: fork URLs, upstreams, licenses, protected pin refs
 │   └── profiles/                 # Named cone-mode sparse-checkout profiles
@@ -60,15 +60,17 @@ frdminc/fiefd (Wave 0 planning repo -> Ring 1 hub; per-directory REUSE/SPDX LICE
 │       └── android.toml
 │
 ├── projects/                     # RING 1: Tightly coupled first-party subtrees (git filter-repo history)
-│   ├── djbclark-ade/             # Agent routing, Paseo plugins, hooks, skills (excl. MIT/SIPB-specific skills or moved via ruling)
+│   ├── tendcf/                   # Ruled Wave 2 import: compiler, schemas, CFEngine policy, tendcf-validate
+│   │                             #   (path-scoped human-review ruleset on schema/, tools/, policy/ + site.lock subtree pin)
+│   ├── djbclark-ade/             # Agent routing, Paseo plugins, hooks, skills (MIT/SIPB-specific skills moved to MIT Forgejo)
 │   ├── paseo-plugin-questions-please/
 │   ├── paseo-runner/
 │   ├── autojs6-typescript/
-│   ├── android-text-integrated-icons/
-│   └── [pending Wave 2 rulings: tendcf/, aiuse/ (or Ring 2)]
+│   └── android-text-integrated-icons/
 │
 ├── modules/                      # RING 2: Minimal independent first-party repos / submodules (handqa precedent)
 │   ├── handqa/                   # -> https://github.com/frdminc/handqa.git (existing GPL-3.0-or-later; consumed by pkb-rocks/plektra)
+│   ├── aiuse/                    # -> https://github.com/frdminc/aiuse.git (Ruled Ring 2: clean MIT PyPI + homebrew-aiuse isolation)
 │   ├── ci-offload/               # -> https://github.com/frdminc/ci-offload.git (Wave 1: narrowed github-ci-run + capacity fallback Action/CLI)
 │   └── schemas/                  # Shared permissive (Apache-2.0/MIT) wire JSON schemas & test vectors:
 │                                 #   append-ledger.v1, fleet-profile.v1, secretspec-manifest.v1, aiuse-quota.v1.8
@@ -112,10 +114,7 @@ Key rules derived from `git-sparse-checkout(1)` (`INTERNALS — SUBMODULES`) and
 - Note: Lazy blob fetches in `--filter=blob:none` clones fail if offline or without cached GitHub credentials; CI and offline environments should omit `--filter=blob:none` or pre-fetch active cones.
 
 ### 5.2 Standalone Package Distribution (`aiuse`, Paseo Plugins) Without License Leakage
-- **`aiuse` (PyPI + Homebrew):** Even if `aiuse` joins Ring 1 (vs remaining Ring 2 per Decision 4 in `docs/06`), **do not** point Homebrew formulas at a full-repo GitHub source tarball (which would bundle `GPL-3.0-or-later` `tendcf` code inside an `MIT` package). Instead:
-  1. Trigger releases from scoped tags (`aiuse-v*`) gated by a protected GitHub Environment + tag ruleset;
-  2. Publish wheels/sdists to PyPI via OIDC Trusted Publishing;
-  3. Point the `homebrew-aiuse` formula at the **PyPI sdist** (the Homebrew standard for Python packages).
+- **`aiuse` (PyPI + Homebrew, Ruled Ring 2 — 2026-12-01):** Moving `djbclark/aiuse` -> `frdminc/aiuse` (and `djbclark/homebrew-aiuse` -> `frdminc/homebrew-aiuse`) as a Ring 2 standalone repo/submodule preserves pure `MIT` source tarballs, PyPI OIDC Trusted Publishing, and Homebrew distribution cleanly without ever mixing `GPL-3.0-or-later` `tendcf` code into `MIT` `aiuse` releases.
 - **Paseo Plugins (`paseo-plugin-questions-please`, `paseo-runner`):** Paseo natively installs plugins from monorepo subdirectories (`paseo plugin install git:owner/repo:subdir`, `paseo/docs/plugins.md`).
 
 ### 5.3 CI Path-Filtering & Graft Interaction

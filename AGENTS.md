@@ -4,7 +4,7 @@
 
 ## What `fiefd` Is
 
-`frdminc/fiefd` (**Freedom Included Electronics Fleet** + `-d`, provisionally *Declarative*) is the consolidation hub, architecture plan, and future unified home for our interrelated developer/fleet tooling, agent infrastructure, and VM-less host-native configuration management centered on [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/djbclark/djbclark-ade).
+`frdminc/fiefd` (**Freedom Included Electronics Fleet, Declarative** — CLI and PyPI package `fiefd`) is the consolidation hub, architecture plan, and future unified home for our interrelated developer/fleet tooling, agent infrastructure, and VM-less host-native configuration management centered on [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/djbclark/djbclark-ade).
 
 At the current planning stage (Wave 0), `fiefd` holds the complete architecture, repository inventory, deduplication audit, VM-less configuration design, project-level recommendations, and frontier-consult synthesis prior to executing code moves.
 
@@ -19,8 +19,8 @@ At the current planning stage (Wave 0), `fiefd` holds the complete architecture,
 
 | Layer | Path | Mechanism | Contents |
 |---|---|---|---|
-| **Ring 1** | `projects/<name>/` | Native monorepo subtrees (`git filter-repo` history preserved) | Tightly coupled first-party projects (`djbclark-ade`, `paseo-plugin-questions-please`, `paseo-runner`, etc.; `tendcf` and `aiuse` subject to Wave 2 placement rulings in [docs/06](docs/06-frontier-consults-and-open-questions.md)) |
-| **Ring 2** | `modules/<name>/` | Independent first-party repos / submodules (`handqa` model) | Standalone tools with external consumers (`frdminc/handqa`, narrowed `frdminc/ci-offload` scripts/Action) and permissive wire-format JSON schema repositories |
+| **Ring 1** | `projects/<name>/` | Native monorepo subtrees (`git filter-repo` history preserved) | Tightly coupled first-party projects (`tendcf` with path-scoped rulesets + `site.lock` subtree pinning, `djbclark-ade` after moving MIT/SIPB-specific skills to MIT Forgejo, `paseo-plugin-questions-please`, `paseo-runner`, `autojs6-typescript`, `android-text-integrated-icons`) |
+| **Ring 2** | `modules/<name>/` | Independent first-party repos / submodules (`handqa` model) | Standalone tools with external consumers (`frdminc/handqa`, `frdminc/aiuse`, narrowed `frdminc/ci-offload` scripts/Action) and permissive wire-format JSON schema repositories |
 | **Ring 3** | `manifests/topology.toml` | Declarative registry + protected `fiefd-pin/<date>` tags (no `vendor/` gitlinks) | Patched third-party forks (`sudo-secretspec`, `ShizukuPlus`, `Obtainium`, `AutoJs6`, `paseo`, `CodexBar`, `cfengine-core`, `libntech`, etc.) maintained as sibling checkouts so linked worktrees never trigger Git's `git-worktree` submodule hazards |
 
 ### Sparse-Checkout & Worktree Rules
@@ -47,7 +47,7 @@ At the current planning stage (Wave 0), `fiefd` holds the complete architecture,
 
 - **Claimed Worktrees & Atomic Commits:** Develop inside a claimed linked worktree (`git worktree add`), never directly in a shared checkout; never run `git stash` across worktrees.
 - **Independent Verification & CI Hygiene:** Keep `.github/workflows/` pinned to 40-hex commit SHAs with least-privilege `permissions:`; verify `CLAUDE.md` symlink integrity, clean relative markdown links, and zero local paths/secrets in CI.
-- **License & Governance Discipline:** Respect distinct directory licenses (`GPL-3.0-or-later`, `Apache-2.0`, `MIT`) under REUSE/SPDX conventions; do not modify sibling repositories without explicit operator authorization.
+- **License, CAA, & Governance Discipline:** Respect distinct directory licenses (`GPL-3.0-or-later`, `Apache-2.0`, `MIT`) under REUSE `LICENSES/` conventions (sole-authored utility extractions relicensed case-by-case when needed by Apache/MIT forks); keep `collaborators_only` PR gating until Wave 5 ships the external contributor click-through Copyright Assignment Agreement to **Freedom Included / Daniel Joseph Barnhart Clark**; do not modify sibling repositories without explicit operator authorization.
 
 ## Graft Navigation
 
