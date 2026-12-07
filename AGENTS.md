@@ -21,7 +21,7 @@ Wave 0 architecture and rulings are complete. Wave 1 is in progress as of 2026-1
 |---|---|---|---|
 | **Ring 1** | `projects/<name>/` | Native monorepo subtrees (`git filter-repo` history preserved) | Tightly coupled first-party projects (`tendcf` with path-scoped rulesets + `site.lock` subtree pinning, `djbclark-ade` after moving MIT/SIPB-specific skills to MIT Forgejo, `paseo-plugin-questions-please`, `paseo-runner`, `autojs6-typescript`, `android-text-integrated-icons`) |
 | **Ring 2** | `modules/<name>/` | Independent first-party repos / submodules (`handqa` model) | Standalone tools with external consumers (`frdminc/handqa`, `frdminc/aiuse`, narrowed `frdminc/ci-offload` scripts/Action) and permissive wire-format JSON schema repositories |
-| **Ring 3** | `manifests/topology.toml` | Declarative registry + protected `fiefd-pin/<date>` tags (no `vendor/` gitlinks) | Patched third-party forks (`sudo-secretspec`, `ShizukuPlus`, `Obtainium`, `AutoJs6`, `paseo`, `CodexBar`, `cfengine-core`, `libntech`, etc.) maintained as sibling checkouts so linked worktrees never trigger Git's `git-worktree` submodule hazards |
+| **Ring 3** | `manifests/topology.toml` | Declarative registry + protected `fiefd-pin/<date>` tags (no `vendor/` gitlinks) | Patched third-party forks (`sudo-secretspec`, `ShizukuPlus`, `Obtainium`, `AutoJs6`, `paseo`, `CodexBar`, `core`, `libntech`, etc.) maintained as sibling checkouts so linked worktrees never trigger Git's `git-worktree` submodule hazards |
 
 ### Sparse-Checkout & Worktree Rules
 
