@@ -4,7 +4,7 @@ All items below are actionable proposals for each owning repository's plans, spe
 
 ---
 
-## 0. Current Execution Status (verified 2026-12-06)
+## 0. Current Execution Status (verified 2026-12-07)
 
 Wave 0 is complete and Wave 1 is in progress. No Ring 1 subtree imports have started; this repository currently contains plans and tracking only. Execution is tracked in issues [#2](https://github.com/frdminc/fiefd/issues/2) (Wave 1), [#3](https://github.com/frdminc/fiefd/issues/3) (Wave 2), [#4](https://github.com/frdminc/fiefd/issues/4) (Wave 3), [#5](https://github.com/frdminc/fiefd/issues/5) (Wave 4), and [#6](https://github.com/frdminc/fiefd/issues/6) (product direction).
 
@@ -13,8 +13,9 @@ Wave 0 is complete and Wave 1 is in progress. No Ring 1 subtree imports have sta
 | `tendcf#150` and Schema v11 user-scope milestone | **Done:** PR #150 merged 2026-12-01; #156 closed 2026-12-03 after all six v11 PRs merged. |
 | `sudo-secretspec#26/#20/#22/#9` | **Done:** #26/#22 merged; #20/#9 closed. |
 | ADE consent self-approval guard | **Done:** `djbclark-ade#1202` excludes fiefd/tendcf consent, CLI, and state paths (P6). |
-| `aiuse#64/#66/#67/#68` | **Pending:** #64/#66 open; #67/#68 unresolved. |
-| aiuse + Homebrew tap ownership and releases | **Authorized cutover:** move both to frdminc, update PyPI Trusted Publishing to owner `frdminc`, then verify release/tap references. |
+| `aiuse#64/#66/#67/#68` | **Pending:** #64/#66 are open PRs; #67/#68 are open issues. |
+| aiuse + Homebrew tap ownership and releases | **Transferred:** both repos are canonical under frdminc; aiuse#78 and the tap reference update are merged with CI green. PyPI Trusted Publishing still needs owner `frdminc` before the next release. |
+| `core` + `libntech` ownership | **Transferred:** both are canonical under frdminc with fork parents and upstream PRs preserved. Consumer update is frdminc/tendcf#168, pending its required cross-model review. |
 | Shizuku consolidation | **Pending:** ShizukuTendCF#44 remains open; ShizukuTendCF is not yet archived. |
 | `frdminc/ci-offload` and shared schemas | **Pending:** no `ci-offload` repo or `modules/schemas/` publication exists yet. |
 | MIT/SIPB extraction | **Pending:** the corrected Ruling 7 site/backend extraction has no completion record; the skill-location correction itself landed in fiefd#1. |
@@ -51,10 +52,10 @@ The product frame is **Omarchy for the agent fleet**: opinionated profiles, one 
 - **Wave 5 CAA Tracking:** Track the reusable click-through external contributor Copyright Assignment Agreement (to **Freedom Included / Daniel Joseph Barnhart Clark**) at the very end of the queue in [`djbclark/djbclark-ade#1191`](https://github.com/djbclark/djbclark-ade/issues/1191).
 - **Retire Legacy Precursors:** Fold unique patterns from `djbclark/claude-orchestration-skills`, `frdminc/ops-djbclark`, and `frdminc/warpbuild-pilot` into `djbclark-ade` (or historical docs), then archive those three repos.
 
-### 1.3 `djbclark/aiuse` (+ `homebrew-aiuse`)
-- **Land In Place Before Move:** Merge `PR #64` (fence Pi/OpenAI cost estimates), `PR #66` (Gitleaks CI), and resolve `#67` (per-provider metered budgets + fail-closed config) and `#68` (`--available` false-exhaustion fix).
+### 1.3 `frdminc/aiuse` (+ `homebrew-aiuse`)
+- **Land Open Work In Place:** Merge `PR #64` (fence Pi/OpenAI cost estimates) and `PR #66` (Gitleaks CI), and resolve open issues `#67` (per-provider metered budgets + fail-closed config) and `#68` (`--available` false-exhaustion fix). Both repos transferred to frdminc with these PRs preserved.
 - **Own `models.dev` Pricing + MCP (`#11`):** Implement `models.dev` cached pricing lookup (`djbclark-ade` Queue `#36`) and thin MCP stdio (`#11`) directly in `aiuse`, publishing `aiuse-quota.v1.8` schema contracts.
-- **Ring 2 Standalone Submodule Placement (Ruled 2026-12-01, Ruling 4 in `docs/06`):** Transfer `djbclark/aiuse` -> `frdminc/aiuse` and `djbclark/homebrew-aiuse` -> `frdminc/homebrew-aiuse`, tracking it in `fiefd` as `modules/aiuse/`. This keeps `MIT` source tarballs, PyPI OIDC releases, and Homebrew formulas cleanly isolated from `GPL-3.0-or-later` `tendcf` code inside Ring 1.
+- **Ring 2 Standalone Submodule Placement (Ruled 2026-12-01, Ruling 4 in `docs/06`):** `aiuse` and `homebrew-aiuse` are now canonical under frdminc and tracked as `modules/aiuse/`. aiuse#78 and the tap reference update are merged with CI green. Before the next release, finish the PyPI Trusted Publishing owner change to `frdminc`. This keeps `MIT` source tarballs, PyPI OIDC releases, and Homebrew formulas cleanly isolated from `GPL-3.0-or-later` `tendcf` code inside Ring 1.
 
 ### 1.4 `frdminc/sudo-secretspec` & `djbclark/secretspec-sqlite`
 - **Land `#20` / `PR #26` First, Then Switch to `ci-offload`:** Merge `sudo-secretspec#26` (runner capacity fallback) and `PR #21`/`#22` in place, then adopt the unified `ci-offload` script/Action (avoiding nested `.gitmodules` inside the upstream fork layout). Do **not** force `packaging/release.py` (`2,209` lines) into a shared Python package with `aiuse`.
@@ -67,7 +68,7 @@ The product frame is **Omarchy for the agent fleet**: opinionated profiles, one 
 - **`frdminc/handqa`:** Retain `handqa` as our flagship `GPL-3.0-or-later` Ring 2 standalone submodule; expose its `ADB_TARGET` / `.adb-serial` + `ro.serialno` `flock` lock cleanly for Android device smoke checks.
 
 ### 1.6 `paseo`, Paseo Plugins, & CFEngine Forks
-- **Ring 3 Registry Enrollment:** Keep `frdminc/paseo` (`PRs #8–#12`, Build 5 `paseo-nix`), plugin forks (`paseo-plugins-*`, `paseo-baton`, `paseo-session-recovery`, `paseo-transcript-search`), `CodexBar`, `hermes-agent` (transfer to `frdminc/hermes-agent`), `core` (transfer `djbclark/core` -> `frdminc/core`), and `libntech` (transfer `djbclark/libntech` -> `frdminc/libntech`) as independent sibling forks tracked in `manifests/topology.toml` with `fiefd-pin/<date>` tags.
+- **Ring 3 Registry Enrollment:** Keep `frdminc/paseo` (`PRs #8–#12`, Build 5 `paseo-nix`), plugin forks (`paseo-plugins-*`, `paseo-baton`, `paseo-session-recovery`, `paseo-transcript-search`), `CodexBar`, `hermes-agent`, `core`, and `libntech` (all transferred to frdminc) as independent sibling forks tracked in `manifests/topology.toml` with `fiefd-pin/<date>` tags.
 - **First-Party Paseo Plugins -> Ring 1:** Move `paseo-plugin-questions-please` (`PR #1`) and `paseo-runner` into `projects/`, sharing `packages/fief-paseo-runtime/` (Paseo already installs directly from subdirectories via `git:owner/repo:subdir`).
 - **`frdminc/START-HERE-djbclark-frdminc`:** Add `frdminc/fiefd` to `README.md` once published and update archived pointers as each consolidation wave completes.
 

@@ -1,6 +1,6 @@
 # `frdminc/fiefd` — Freedom Included Electronics Fleet, Declarative
 
-> **Status (Wave 1 — Execution in progress, verified 2026-12-06):** Wave 0 architecture and operator rulings are complete. Wave 1 prerequisites and shared-module extraction are underway; no Ring 1 subtree imports have started. Track execution in issues [#2](https://github.com/frdminc/fiefd/issues/2)–[#6](https://github.com/frdminc/fiefd/issues/6) and the current status matrix in [docs/05](docs/05-project-change-recommendations-and-migration.md).
+> **Status (Wave 1 — Execution in progress, verified 2026-12-07):** Wave 0 architecture and operator rulings are complete. Wave 1 prerequisites and shared-module extraction are underway; no Ring 1 subtree imports have started. Track execution in issues [#2](https://github.com/frdminc/fiefd/issues/2)–[#6](https://github.com/frdminc/fiefd/issues/6) and the current status matrix in [docs/05](docs/05-project-change-recommendations-and-migration.md).
 
 `fiefd` (**Freedom Included Electronics Fleet, Declarative** — CLI and PyPI package `fiefd`) unifies our interrelated public developer tools, AI agent infrastructure, and declarative device fleet tooling around [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/djbclark/djbclark-ade) — giving hosts container-compose-like modularity, compile-time conflict proofs, and clean rollback **directly on the host OS without virtual machine overhead**, while preserving fast single-project **sparse checkouts** and clean **independent submodules** (on the [`frdminc/handqa`](https://github.com/frdminc/handqa) model).
 
@@ -16,7 +16,7 @@
 - **Monorepo:** source layout enabling atomic changes, not the product itself.
 - **Channels:** stable signed pins, RC canary validation, approved edge development, and live-checkout Developer Link Mode.
 
-The first proof is deliberately small: one ADE symlink/hook capsule on one macOS canary, with signed dry-run, consent apply, read-only doctor, and pre-commit auto-revert ([issue #5](https://github.com/frdminc/fiefd/issues/5)). Post-apply rollback/removal remains a new signed release with tombstones and approval, not simple host snapshot restoration.
+The first proof is deliberately small: one ADE symlink/hook capsule on one macOS canary, with signed dry-run, consent apply, read-only doctor, and pre-activation auto-revert ([issue #5](https://github.com/frdminc/fiefd/issues/5)). Post-apply rollback/removal remains a new signed release with tombstones and approval, not simple host snapshot restoration.
 
 ---
 
