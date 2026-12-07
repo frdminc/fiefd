@@ -6,7 +6,7 @@
 
 `frdminc/fiefd` (**Freedom Included Electronics Fleet, Declarative** — CLI and PyPI package `fiefd`) is the consolidation hub, architecture plan, and future unified home for our interrelated developer/fleet tooling, agent infrastructure, and VM-less host-native configuration management centered on [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/djbclark/djbclark-ade).
 
-At the current planning stage (Wave 0), `fiefd` holds the complete architecture, repository inventory, deduplication audit, VM-less configuration design, project-level recommendations, and frontier-consult synthesis prior to executing code moves.
+Wave 0 architecture and rulings are complete. Wave 1 is in progress as of 2026-12-06: prerequisites and shared-module extraction are being completed before any code moves. No Ring 1 subtree imports have started. Execution trackers are issues [#2](https://github.com/frdminc/fiefd/issues/2)–[#6](https://github.com/frdminc/fiefd/issues/6); the verified current-status matrix and the Omarchy-for-the-fleet product frame are in `README.md` and `docs/05`.
 
 ## Scope & Strict Exclusions
 
