@@ -1,8 +1,22 @@
 # `frdminc/fiefd` — Freedom Included Electronics Fleet, Declarative
 
-> **Status (Wave 0 — Architecture Plan & Operator Rulings Settled 2026-12-01):** This repository holds the consolidation architecture, repository inventory, deduplication audit, VM-less host-native configuration design, per-project recommendations, two non-Gemini frontier consult syntheses, and all 10 settled `/steps` operator rulings prior to executing Waves 1–5.
+> **Status (Wave 1 — Execution in progress, verified 2026-12-07):** Wave 0 architecture and operator rulings are complete. Wave 1 prerequisites and shared-module extraction are underway; no Ring 1 subtree imports have started. Track execution in issues [#2](https://github.com/frdminc/fiefd/issues/2)–[#6](https://github.com/frdminc/fiefd/issues/6) and the current status matrix in [docs/05](docs/05-project-change-recommendations-and-migration.md).
 
 `fiefd` (**Freedom Included Electronics Fleet, Declarative** — CLI and PyPI package `fiefd`) unifies our interrelated public developer tools, AI agent infrastructure, and declarative device fleet tooling around [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/djbclark/djbclark-ade) — giving hosts container-compose-like modularity, compile-time conflict proofs, and clean rollback **directly on the host OS without virtual machine overhead**, while preserving fast single-project **sparse checkouts** and clean **independent submodules** (on the [`frdminc/handqa`](https://github.com/frdminc/handqa) model).
+
+---
+
+## Product Direction: Omarchy for the Agent Fleet
+
+`fiefd` is a curated **fleet distribution and operations product**, not merely a repository migration. The Omarchy analogy means opinionated defaults, one visible lifecycle, agent-native diagnosis and modification, explicit risk channels, and safe recovery—not installing Arch or a desktop on every host. See [issue #6](https://github.com/frdminc/fiefd/issues/6).
+
+- **fiefd:** desired packages, configuration, profiles, and signed releases.
+- **tendcf:** compile/sign/validate/converge, health, and consent.
+- **Paseo:** host/agent inventory and operational control.
+- **Monorepo:** source layout enabling atomic changes, not the product itself.
+- **Channels:** stable signed pins, RC canary validation, approved edge development, and live-checkout Developer Link Mode.
+
+The first proof is deliberately small: one ADE symlink/hook capsule on one macOS canary, with signed dry-run, consent apply, read-only doctor, and pre-activation auto-revert ([issue #5](https://github.com/frdminc/fiefd/issues/5)). Post-apply rollback/removal remains a new signed release with tombstones and approval, not simple host snapshot restoration.
 
 ---
 
@@ -49,6 +63,17 @@ For linked worktrees, enable `git -C fiefd config extensions.worktreeConfig true
 | [docs/05-project-change-recommendations-and-migration.md](docs/05-project-change-recommendations-and-migration.md) | Concrete per-project recommendations (`tendcf`, `djbclark-ade`, `aiuse`, `sudo-secretspec`, Android, `paseo`) & Waves 0–5 |
 | [docs/06-frontier-consults-and-open-questions.md](docs/06-frontier-consults-and-open-questions.md) | Provenance & synthesis of 2 non-Gemini frontier consults (Claude Fable 5.2 & Grok 4.7) + settled `/steps` rulings (`1`–`10`) |
 | [SECURITY.md](SECURITY.md) | Vulnerability reporting (GitHub Private Vulnerability Reporting) and repository trust boundaries |
+
+## Execution Trackers
+
+| Wave / area | Tracking issue |
+|---|---|
+| Wave 1 prerequisites and shared modules | [#2](https://github.com/frdminc/fiefd/issues/2) |
+| Wave 2 Ring 1 subtree imports | [#3](https://github.com/frdminc/fiefd/issues/3) |
+| Wave 3 sparse profiles and Ring 3 topology/pins | [#4](https://github.com/frdminc/fiefd/issues/4) |
+| Wave 4 minimal State-1 ADE capsule canary | [#5](https://github.com/frdminc/fiefd/issues/5) |
+| Omarchy-for-the-fleet product direction | [#6](https://github.com/frdminc/fiefd/issues/6) |
+| Wave 5 contributor copyright assignment | [`djbclark/djbclark-ade#1191`](https://github.com/djbclark/djbclark-ade/issues/1191) |
 
 ---
 

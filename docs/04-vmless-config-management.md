@@ -88,7 +88,7 @@ In `tendcf` §9.8, **privilege is validator-held, never proposer-set**. A `scope
 
 ### 4.2 Consented `adopt`, `rollback`, & `down` (Closing Unconsented Mutation Holes)
 1. **No Unconsented `fiefd adopt`:** Live interactive tools (GUI settings, `~/.codex/config.toml`) mutate files on disk. Owned keys are restored and logged (`extra_entry`); unowned keys are reported (never silently clobbered). `fiefd adopt` may ONLY generate a redacted, secret-scanned diff patch into private site storage — **refusing privileged paths by default and never auto-committing to a public repo** — which then must traverse the normal `compile -> sign -> validate` review path. Any domain tolerating live adoptable drift stays explicitly `not-yet-migrated`.
-2. **Pre-Apply Auto-Revert vs. Signed Rollback / `down`:**
+2. **Pre-Activation Auto-Revert vs. Signed Rollback / `down`:**
    - *Mid-activation auto-revert:* Permitted ONLY inside a single uncommitted activation transaction *before* `doctor` passes and the baseline advances.
    - *Post-apply rollback (`fiefd rollback`) & Teardown (`fiefd disable` / `fiefd down`):* Moving backward across a `schema_version` bump is forbidden (`D46(9d)` roll-forward only). Returning to an older configuration or removing a capsule MUST ship as a **new signed release** using **`state: "absent"` tombstones** (`tendcf` §9.8) with its own approval record!
    - *Generation Copy Rule:* Generation trees use digest-addressed IDs (`sha256` of rendered tree), re-verified immediately before flip, using APFS `clonefile` / Linux reflink or full copy fallback — **never hardlinks** (shared inodes violate generation immutability).

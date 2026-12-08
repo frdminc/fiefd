@@ -48,7 +48,7 @@ Six multi-project Git strategies were evaluated against four constraints: **C1**
 Following our frontier consults (`docs/06`), we simplify the topology to **avoid submodule sprawl inside linked worktrees** (`git-worktree` `BUGS` warning) and **avoid creating premature multi-repo overhead**:
 
 ```text
-frdminc/fiefd (Wave 0 planning repo -> Ring 1 hub; REUSE/SPDX LICENSES/)
+frdminc/fiefd (Wave 1 execution repo -> Ring 1 hub; REUSE/SPDX LICENSES/)
 ├── AGENTS.md, CLAUDE.md -> AGENTS.md, README.md, SECURITY.md
 ├── bin/
 │   └── fiefd                     # Stdlib sparse-profile & workspace helper (Wave 1+)
@@ -82,13 +82,13 @@ frdminc/fiefd (Wave 0 planning repo -> Ring 1 hub; REUSE/SPDX LICENSES/)
 # RING 3 (NO gitlinks inside fiefd): Patched third-party forks stay in manifests/topology.toml
 #   -> sudo-secretspec, ShizukuPlus (absorbs ShizukuTendCF), Obtainium, AutoJs6, paseo,
 #      paseo-plugins-{omercnet,gpambrozio}, paseo-{baton,session-recovery,transcript-search},
-#      CodexBar, cfengine-core, libntech, termux-packages, bcfg3, Graft, rtk, plocate-macos,
+#      CodexBar, core, libntech, termux-packages, bcfg3, Graft, rtk, plocate-macos,
 #      bottom, hermes-agent, cline, litellm, firecrawl, etc. (as sibling checkouts on disk).
 ```
 
 ### Why Ring 3 Uses `manifests/topology.toml` Instead of Git Submodules
 1. **Worktree Safety (`git-worktree` `BUGS`):** Every AI agent here writes inside a linked worktree (`git worktree add`). Git's own `git-worktree` documentation warns explicitly: *"Multiple checkout in general is still experimental, and the support for submodules is incomplete. It is NOT recommended to make multiple checkouts of a superproject."* Linked worktrees containing submodules also cannot be moved and require `--force` removal.
-2. **Force-Pushed Fork Hygiene:** Forks we rebase against upstream (`sudo-secretspec`, `paseo`, `ShizukuPlus`, `cfengine-core`) rewrite branch tips. A naive gitlink pin breaks on GC after force-push, and `shallow = true` prevents local rebases/cherry-picks. Instead, `manifests/topology.toml` pins **`fiefd-pin/<date>` reachable tags** on non-force-pushed refs, verified against a base-branch URL allowlist in CI (`CODEOWNERS` protected), while keeping forks as full sibling checkouts on disk.
+2. **Force-Pushed Fork Hygiene:** Forks we rebase against upstream (`sudo-secretspec`, `paseo`, `ShizukuPlus`, `core`) rewrite branch tips. A naive gitlink pin breaks on GC after force-push, and `shallow = true` prevents local rebases/cherry-picks. Instead, `manifests/topology.toml` pins **`fiefd-pin/<date>` reachable tags** on non-force-pushed refs, verified against a base-branch URL allowlist in CI (`CODEOWNERS` protected), while keeping forks as full sibling checkouts on disk.
 3. **Submodule Sprawl Guard:** Ring 2 only keeps repositories that genuinely have **multiple independent or external consumers** (`frdminc/handqa`, plus narrowed `frdminc/ci-offload` delivered primarily as a reusable Action / CLI rather than forcing nested submodules into third-party forks).
 
 ---
