@@ -48,7 +48,7 @@ Six multi-project Git strategies were evaluated against four constraints: **C1**
 Following our frontier consults (`docs/06`), we simplify the topology to **avoid submodule sprawl inside linked worktrees** (`git-worktree` `BUGS` warning) and **avoid creating premature multi-repo overhead**:
 
 ```text
-frdminc/fiefd (Wave 0 planning repo -> Ring 1 hub; REUSE/SPDX LICENSES/)
+frdminc/fiefd (Wave 1 execution repo -> Ring 1 hub; REUSE/SPDX LICENSES/)
 ├── AGENTS.md, CLAUDE.md -> AGENTS.md, README.md, SECURITY.md
 ├── bin/
 │   └── fiefd                     # Stdlib sparse-profile & workspace helper (Wave 1+)
