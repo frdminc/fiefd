@@ -2,11 +2,22 @@
 
 `CLAUDE.md` is a symlink to this file. Human overview: [README.md](README.md).
 
+## Persistent goal and staging (2026-12-10)
+
+Bring `tendcf` + `fiefd` to an owner-consented, daily-usable macOS user-scope configuration state as fast as safety evidence permits, then consolidate repos and expand platforms in stages (sync with [`frdminc/tendcf` `master-implementation-plan-2026-12-10.md`](https://github.com/frdminc/tendcf/blob/master/docs/architecture/master-implementation-plan-2026-12-10.md); archived `frdminc/nix2cf` lives in `tendcf/compiler/` and `plugins/frontends/nix/`):
+
+1. **Wave 1 (`#2`) alongside standalone `tendcf` Phase 1 (`U0 -> U1 -> U2`):** Start `U0` (`propose`/`doctor` + Nix-to-Job-A path + Touch ID/anchor spike) and `U1` (standalone disposable-Mac ADE capsule canary: uncommitted pre-activation auto-revert, 5 fault-injection fixtures, `verify_patch.py`, pinned `hypothesis` tests, 5-value `doctor` display enum) immediately as a standalone prototype (`Wave 4a`, keeping `#5` open unless explicitly amended), unlocking `U2` daily-driver non-root Schema `v11` apply once Rulings A/B and `N1–N3`/`N6` pass review. In parallel under `#2`, close `sudo-secretspec` PRs/issues (`#26/#20/#22/#9`), `aiuse#64/#66/#67/#68`, the Ruling 7 MIT/SIPB split, `frdminc/ci-offload`, Apache-2.0 wire schemas (`append-ledger.v1`, `fleet-profile.v1`, `secretspec-manifest.v1`), `secretspec-sqlite` archive after commit check, and root REUSE/`LICENSES/` prep before first runtime code.
+2. **Wait-gate `tendcf` Phase 2 (`G8.1`, Stages 3–8) before Ring 1 import (`Wave 2`):** Complete Nix module options, Android `v12` + `frdminc/ShizukuPlus`, event-joined log archive, Stage 8 safety score & AGPL-3.0 TUI, and initial B13 CI rehearsal.
+3. **Waves 2–3 (`#3`, `#4`) + `Wave 4b` (`#5` closure) + `tendcf` State 2 (`Stages 9–14`):** Run `git filter-repo` in order (`fief-paseo-runtime`, `projects/tendcf/` guarded by path-scoped rulesets + `site.lock` subtree digest, `projects/djbclark-ade/`), populate `manifests/topology.toml` + `fiefd-pin/<date>` + sparse profiles, freeze `ade_sched.py` OS backends onto `tendcf` capsules, and re-verify the ADE capsule from imported paths (`Wave 4b`) to close `#5`. Ship `nix-darwin` Slices 4–5 (`v13+`), `#167` `mise`, Linux/Omarchy (`#153/#164/#166`), and `~/ops` retirement.
+4. **State 3 (`G8.3`) + Wave 5:** Enable redacted private-site `adopt`, `tendcf-Eval`, and external-contributor click-through CAA ([`frdminc/djbclark-ade#1191`](https://github.com/frdminc/djbclark-ade/issues/1191)).
+
+Invariants: fail closed (`INCONCLUSIVE` never passes); synthesized/repaired proposals never use covered signers or auto-approve; same-UID convergence does not defeat hostile same-UID code; keep REUSE/SPDX prep separate before first code (`#2`/`#3`).
+
 ## What `fiefd` Is
 
-`frdminc/fiefd` (**Freedom Included Electronics Fleet, Declarative** — CLI and PyPI package `fiefd`) is the consolidation hub, architecture plan, and future unified home for our interrelated developer/fleet tooling, agent infrastructure, and VM-less host-native configuration management centered on [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/djbclark/djbclark-ade).
+`frdminc/fiefd` (**Freedom Included Electronics Fleet, Declarative** — CLI and PyPI package `fiefd`) is the consolidation hub, architecture plan, and future unified home for our interrelated developer/fleet tooling, agent infrastructure, and VM-less host-native configuration management centered on [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/frdminc/djbclark-ade).
 
-Wave 0 architecture and rulings are complete. Wave 1 is in progress as of 2026-12-07: prerequisites and shared-module extraction are being completed before any code moves. No Ring 1 subtree imports have started. Execution trackers are issues [#2](https://github.com/frdminc/fiefd/issues/2)–[#6](https://github.com/frdminc/fiefd/issues/6); the verified current-status matrix and the Omarchy-for-the-fleet product frame are in `README.md` and `docs/05`.
+Wave 0 architecture and rulings are complete. Wave 1 is in progress as of 2026-12-10: prerequisites (`tendcf#168`, `frdminc/aiuse` `5.10.0` PyPI OIDC + tap, and `frdminc/djbclark-ade` transfer) are complete, remaining `#2` extraction and stand-alone `tendcf` Phase 1 (`U0 -> U1 -> U2`) canary prep run in parallel, and no Ring 1 subtree imports have started. Execution trackers are issues [#2](https://github.com/frdminc/fiefd/issues/2)–[#6](https://github.com/frdminc/fiefd/issues/6); the verified current-status matrix and the Omarchy-for-the-fleet product frame are in `README.md`, `docs/05`, and `docs/06` §6.
 
 ## Scope & Strict Exclusions
 
@@ -40,7 +51,7 @@ Wave 0 architecture and rulings are complete. Wave 1 is in progress as of 2026-1
 | [docs/02-project-inventory-and-post-queue-state.md](docs/02-project-inventory-and-post-queue-state.md) | Public repo inventory, strict exclusions, borderline candidates, and post-plan / post-PR / post-issue states |
 | [docs/03-deduplication-and-shared-submodules.md](docs/03-deduplication-and-shared-submodules.md) | Cross-repo duplication audit, `handqa` rubric, narrowed `ci-offload`, wire schemas vs submodules, license notes |
 | [docs/04-vmless-config-management.md](docs/04-vmless-config-management.md) | Soup-to-nuts VM-less config architecture (`tendcf` compile-time bytes, unprivileged `cf-agent`, State-1 minimal boundary) |
-| [docs/05-project-change-recommendations-and-migration.md](docs/05-project-change-recommendations-and-migration.md) | Concrete recommendations for existing repos' plans/specs/issues/PRs + Waves 0–4 migration sequence |
+| [docs/05-project-change-recommendations-and-migration.md](docs/05-project-change-recommendations-and-migration.md) | Concrete recommendations for existing repos' plans/specs/issues/PRs + Waves 0–5 migration sequence |
 | [docs/06-frontier-consults-and-open-questions.md](docs/06-frontier-consults-and-open-questions.md) | Provenance & synthesis of 2 non-Gemini frontier consults (Claude Fable 5.2 & Grok 4.7) + `/steps` scope decisions |
 
 ## Working Conventions

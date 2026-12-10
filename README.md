@@ -1,8 +1,8 @@
 # `frdminc/fiefd` — Freedom Included Electronics Fleet, Declarative
 
-> **Status (Wave 1 — Execution in progress, verified 2026-12-07):** Wave 0 architecture and operator rulings are complete. Wave 1 prerequisites and shared-module extraction are underway; no Ring 1 subtree imports have started. Track execution in issues [#2](https://github.com/frdminc/fiefd/issues/2)–[#6](https://github.com/frdminc/fiefd/issues/6) and the current status matrix in [docs/05](docs/05-project-change-recommendations-and-migration.md).
+> **Status (Wave 1 + Parallel Fast-Path `tendcf` Phase 1 — Updated 2026-12-10):** Wave 0 architecture and operator rulings are complete; prerequisites `tendcf#168`, `frdminc/aiuse` `5.10.0` PyPI OIDC + tap, and `frdminc/djbclark-ade` transfer are done. Remaining Wave 1 work ([#2](https://github.com/frdminc/fiefd/issues/2)) now runs in parallel with standalone [`tendcf` Phase 1 (`U0 -> U1 -> U2`)](https://github.com/frdminc/tendcf/blob/master/docs/architecture/master-implementation-plan-2026-12-10.md) so the first owner-consented daily-driver Mac user-scope release ships without waiting for Wave 2–3 subtree moves. No Ring 1 subtree imports have started. Track execution in issues [#2](https://github.com/frdminc/fiefd/issues/2)–[#6](https://github.com/frdminc/fiefd/issues/6) and the updated staging in [docs/05](docs/05-project-change-recommendations-and-migration.md) and [docs/06](docs/06-frontier-consults-and-open-questions.md).
 
-`fiefd` (**Freedom Included Electronics Fleet, Declarative** — CLI and PyPI package `fiefd`) unifies our interrelated public developer tools, AI agent infrastructure, and declarative device fleet tooling around [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/djbclark/djbclark-ade) — giving hosts container-compose-like modularity, compile-time conflict proofs, and clean rollback **directly on the host OS without virtual machine overhead**, while preserving fast single-project **sparse checkouts** and clean **independent submodules** (on the [`frdminc/handqa`](https://github.com/frdminc/handqa) model).
+`fiefd` (**Freedom Included Electronics Fleet, Declarative** — CLI and PyPI package `fiefd`) unifies our interrelated public developer tools, AI agent infrastructure, and declarative device fleet tooling around [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/frdminc/djbclark-ade) — giving hosts container-compose-like modularity, compile-time conflict proofs, and clean rollback **directly on the host OS without virtual machine overhead**, while preserving fast single-project **sparse checkouts** and clean **independent submodules** (on the [`frdminc/handqa`](https://github.com/frdminc/handqa) model).
 
 ---
 
@@ -71,9 +71,9 @@ For linked worktrees, enable `git -C fiefd config extensions.worktreeConfig true
 | Wave 1 prerequisites and shared modules | [#2](https://github.com/frdminc/fiefd/issues/2) |
 | Wave 2 Ring 1 subtree imports | [#3](https://github.com/frdminc/fiefd/issues/3) |
 | Wave 3 sparse profiles and Ring 3 topology/pins | [#4](https://github.com/frdminc/fiefd/issues/4) |
-| Wave 4 minimal State-1 ADE capsule canary | [#5](https://github.com/frdminc/fiefd/issues/5) |
+| Wave 4a standalone `tendcf` Phase 1 canary (`U1`/`U2` ahead of Waves 2–3) + Wave 4b post-import closure | [#5](https://github.com/frdminc/fiefd/issues/5) |
 | Omarchy-for-the-fleet product direction | [#6](https://github.com/frdminc/fiefd/issues/6) |
-| Wave 5 contributor copyright assignment | [`djbclark/djbclark-ade#1191`](https://github.com/djbclark/djbclark-ade/issues/1191) |
+| Wave 5 contributor copyright assignment | [`frdminc/djbclark-ade#1191`](https://github.com/frdminc/djbclark-ade/issues/1191) |
 
 ---
 
