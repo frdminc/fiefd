@@ -71,7 +71,7 @@ For linked worktrees, enable `git -C fiefd config extensions.worktreeConfig true
 | Wave 1 prerequisites and shared modules | [#2](https://github.com/frdminc/fiefd/issues/2) |
 | Wave 2 Ring 1 subtree imports | [#3](https://github.com/frdminc/fiefd/issues/3) |
 | Wave 3 sparse profiles and Ring 3 topology/pins | [#4](https://github.com/frdminc/fiefd/issues/4) |
-| Wave 4a standalone `tendcf` Phase 1 canary (`U1`/`U2` ahead of Waves 2–3) + Wave 4b post-import closure | [#5](https://github.com/frdminc/fiefd/issues/5) |
+| Wave 4a standalone `tendcf` Phase 1 `U1` canary (plus separately gated `U2`) ahead of Waves 2–3 + Wave 4b post-import closure | [#5](https://github.com/frdminc/fiefd/issues/5) |
 | Omarchy-for-the-fleet product direction | [#6](https://github.com/frdminc/fiefd/issues/6) |
 | Wave 5 contributor copyright assignment | [`frdminc/djbclark-ade#1191`](https://github.com/frdminc/djbclark-ade/issues/1191) |
 
