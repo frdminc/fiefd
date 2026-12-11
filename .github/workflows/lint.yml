@@ -43,6 +43,7 @@ jobs:
               "REUSE.toml",
               "LICENSES/GPL-3.0-or-later.txt",
               "LICENSES/CC0-1.0.txt",
+              ".github/reuse-requirements.txt",
               ".gitignore",
               ".ignore",
               ".github/CODEOWNERS",
@@ -91,7 +92,10 @@ jobs:
           PY
 
       - name: Verify REUSE licensing compliance
-        run: pipx run --spec 'reuse[charset-normalizer]==6.3.0' reuse lint
+        run: |
+          python3 -m venv "$RUNNER_TEMP/reuse-venv"
+          "$RUNNER_TEMP/reuse-venv/bin/pip" install --disable-pip-version-check --no-deps --only-binary :all: --require-hashes -r .github/reuse-requirements.txt
+          "$RUNNER_TEMP/reuse-venv/bin/reuse" lint
 
       - name: Run zizmor GitHub Actions static analysis
         run: pipx run --spec 'zizmor==1.33.1' zizmor --offline .
