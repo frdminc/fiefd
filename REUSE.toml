@@ -1,0 +1,21 @@
+# SPDX-FileCopyrightText: 2026 Freedom Included / Daniel Joseph Barnhart Clark
+# SPDX-License-Identifier: CC0-1.0
+#
+# REUSE 3.x licensing metadata for the fiefd hub (https://reuse.software/spec-3.3/).
+# Hub-level files are GPL-3.0-or-later (operator ruling 2026-12-10, fiefd#2).
+# Ring 1 projects imported under projects/<name>/ in Wave 2 keep their own
+# licenses through per-file SPDX headers or a nested REUSE.toml (closest wins).
+# When several annotations match a file, the last matching one applies.
+
+version = 1
+
+[[annotations]]
+path = "**"
+SPDX-FileCopyrightText = "2026 Freedom Included / Daniel Joseph Barnhart Clark"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Trivial configuration with no creative content.
+[[annotations]]
+path = [".gitignore", ".ignore", ".github/CODEOWNERS"]
+SPDX-FileCopyrightText = "2026 Freedom Included / Daniel Joseph Barnhart Clark"
+SPDX-License-Identifier = "CC0-1.0"
