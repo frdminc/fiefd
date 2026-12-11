@@ -94,4 +94,4 @@ jobs:
         run: pipx run --spec 'reuse[charset-normalizer]==6.3.0' reuse lint
 
       - name: Run zizmor GitHub Actions static analysis
-        run: pipx run zizmor --offline .
+        run: pipx run --spec 'zizmor==1.33.1' zizmor --offline .
