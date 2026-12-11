@@ -94,7 +94,7 @@ jobs:
       - name: Verify REUSE licensing compliance
         run: |
           python3 -m venv "$RUNNER_TEMP/reuse-venv"
-          "$RUNNER_TEMP/reuse-venv/bin/pip" install --disable-pip-version-check --no-deps --require-hashes -r .github/reuse-requirements.txt
+          "$RUNNER_TEMP/reuse-venv/bin/pip" install --disable-pip-version-check --no-deps --only-binary :all: --require-hashes -r .github/reuse-requirements.txt
           "$RUNNER_TEMP/reuse-venv/bin/reuse" lint
 
       - name: Run zizmor GitHub Actions static analysis
