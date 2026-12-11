@@ -53,6 +53,7 @@ Wave 0 architecture and rulings are complete. Wave 1 is in progress as of 2026-1
 | [docs/04-vmless-config-management.md](docs/04-vmless-config-management.md) | Soup-to-nuts VM-less config architecture (`tendcf` compile-time bytes, unprivileged `cf-agent`, State-1 minimal boundary) |
 | [docs/05-project-change-recommendations-and-migration.md](docs/05-project-change-recommendations-and-migration.md) | Concrete recommendations for existing repos' plans/specs/issues/PRs + Waves 0–5 migration sequence |
 | [docs/06-frontier-consults-and-open-questions.md](docs/06-frontier-consults-and-open-questions.md) | Provenance & synthesis of 2 non-Gemini frontier consults (Claude Fable 5.2 & Grok 4.7) + `/steps` scope decisions |
+| [site/](site/) | Static [fiefd.com](https://fiefd.com) website (plain HTML/CSS, no JS); deployed to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on `site/**` pushes to `main`. DNS for the bare domain and `www` is managed in Cloudflare |
 
 ## Working Conventions
 
