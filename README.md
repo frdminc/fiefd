@@ -2,6 +2,8 @@
 
 > **Status (Wave 1 + Parallel Fast-Path `tendcf` Phase 1 — Updated 2026-12-10):** Wave 0 architecture and operator rulings are complete; prerequisites `tendcf#168`, `frdminc/aiuse` `5.10.0` PyPI OIDC + tap, and `frdminc/djbclark-ade` transfer are done. Remaining Wave 1 work ([#2](https://github.com/frdminc/fiefd/issues/2)) now runs in parallel with standalone [`tendcf` Phase 1 (`U0 -> U1 -> U2`)](https://github.com/frdminc/tendcf/blob/master/docs/architecture/master-implementation-plan-2026-12-10.md) so the first owner-consented daily-driver Mac user-scope release ships without waiting for Wave 2–3 subtree moves. No Ring 1 subtree imports have started. Track execution in issues [#2](https://github.com/frdminc/fiefd/issues/2)–[#6](https://github.com/frdminc/fiefd/issues/6) and the updated staging in [docs/05](docs/05-project-change-recommendations-and-migration.md) and [docs/06](docs/06-frontier-consults-and-open-questions.md).
 
+Website: [fiefd.com](https://fiefd.com).
+
 `fiefd` (**Freedom Included Electronics Fleet, Declarative** — CLI and PyPI package `fiefd`) unifies our interrelated public developer tools, AI agent infrastructure, and declarative device fleet tooling around [`tendcf`](https://github.com/frdminc/tendcf) and [`djbclark-ade`](https://github.com/frdminc/djbclark-ade) — giving hosts container-compose-like modularity, compile-time conflict proofs, and clean rollback **directly on the host OS without virtual machine overhead**, while preserving fast single-project **sparse checkouts** and clean **independent submodules** (on the [`frdminc/handqa`](https://github.com/frdminc/handqa) model).
 
 ---
@@ -63,6 +65,7 @@ For linked worktrees, enable `git -C fiefd config extensions.worktreeConfig true
 | [docs/05-project-change-recommendations-and-migration.md](docs/05-project-change-recommendations-and-migration.md) | Concrete per-project recommendations (`tendcf`, `djbclark-ade`, `aiuse`, `sudo-secretspec`, Android, `paseo`) & Waves 0–5 |
 | [docs/06-frontier-consults-and-open-questions.md](docs/06-frontier-consults-and-open-questions.md) | Provenance & synthesis of 2 non-Gemini frontier consults (Claude Fable 5.2 & Grok 4.7) + settled `/steps` rulings (`1`–`10`) |
 | [SECURITY.md](SECURITY.md) | Vulnerability reporting (GitHub Private Vulnerability Reporting) and repository trust boundaries |
+| [site/](site/) | Static [fiefd.com](https://fiefd.com) website (plain HTML/CSS, no JS); deployed to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on `site/**` pushes to `main`. DNS for the bare domain and `www` is managed in Cloudflare |
 
 ## Execution Trackers
 
