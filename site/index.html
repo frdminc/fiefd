@@ -1,0 +1,195 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>fiefd — Freedom Included Electronics Fleet, Declarative</title>
+  <meta name="description" content="fiefd sets up your Macs, Linux boxes, and Android phones from one declared, signed configuration. It runs on the device itself, with no virtual machines, and you approve every change.">
+  <meta name="color-scheme" content="light dark">
+  <meta property="og:title" content="fiefd — your fleet, declared">
+  <meta property="og:description" content="Host-native, signed, owner-consented configuration for your Macs, Linux boxes, and Android phones. No VMs.">
+  <meta property="og:url" content="https://fiefd.com/">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://fiefd.com/">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap bar">
+      <a class="brand" href="/" aria-label="fiefd home">
+        <img class="mark" src="favicon.svg" width="28" height="28" alt="">
+        <span>fiefd</span>
+      </a>
+      <nav aria-label="Primary">
+        <a href="#how">How it works</a>
+        <a href="#status">Status</a>
+        <a href="#projects">Projects</a>
+        <a href="https://github.com/frdminc/fiefd">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap">
+        <p class="eyebrow">Freedom Included Electronics Fleet, Declarative</p>
+        <h1>Your fleet, declared.<br><span class="accent">Set up on the device itself. No VMs.</span></h1>
+        <p class="lede">
+          fiefd sets up your Macs, Linux boxes, and Android phones from one declared configuration.
+          Like Docker Compose, you describe what you want and get clean teardown. The difference:
+          everything lands directly on the host. Every change is compiled ahead of time, signed,
+          and applied only after <strong>you</strong> approve it.
+        </p>
+        <div class="cta">
+          <a class="btn primary" href="https://github.com/frdminc/fiefd">Read the plan on GitHub</a>
+          <a class="btn" href="https://github.com/frdminc/tendcf">Explore tendcf</a>
+        </div>
+        <p class="note">Early stage: architecture is settled and the first macOS canary is being prepared. Nothing here is ready for daily use yet.</p>
+      </div>
+    </section>
+
+    <section class="pillars">
+      <div class="wrap grid three">
+        <article>
+          <h2>Host-native</h2>
+          <p>Get container-style modules for your tools, agents, and dotfiles without the RAM overhead of a hypervisor. Your system services, desktop, Touch ID prompts, and phones all keep working normally.</p>
+        </article>
+        <article>
+          <h2>Compiled &amp; signed</h2>
+          <p>Templates, merges, and conflict checks all run before anything ships. Each device receives exact, digest-bound bytes in a signed Goal File. It never runs a second interpreter.</p>
+        </article>
+        <article>
+          <h2>You stay in charge</h2>
+          <p>Privilege is decided by the device-side validator, never by the proposer. Changes need your consent, which can't be forged. Anything inconclusive fails closed.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="how" class="how">
+      <div class="wrap">
+        <h2 class="section-title">How it works</h2>
+        <p class="section-lede">Every change goes through the same four stages, so the bytes you approve are the bytes that get applied.</p>
+        <ol class="steps">
+          <li>
+            <h3>Compile</h3>
+            <p><code>tendcf compile</code> turns capsule recipes (Nix or YAML) into one canonical Goal File per host. It proves offline that ports, paths, and symlinks don't conflict.</p>
+          </li>
+          <li>
+            <h3>Sign</h3>
+            <p>The release is signed and gets a version number that only goes up, so a device can't be rolled back to stale bytes.</p>
+          </li>
+          <li>
+            <h3>Validate &amp; consent</h3>
+            <p><code>tendcf-validate</code> checks the signature against a protected local baseline. It shows you what would change and refuses anything you haven't approved.</p>
+          </li>
+          <li>
+            <h3>Converge</h3>
+            <p>Verified bytes are staged and re-checked, then applied by CFEngine: as root for system scope, or as an unprivileged <code>cf-agent</code> for user scope. If activation fails before the health check passes, the change reverts on its own.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="pieces">
+      <div class="wrap">
+        <h2 class="section-title">Omarchy for the agent fleet</h2>
+        <p class="section-lede">
+          fiefd is a curated fleet distribution in the spirit of Omarchy. It has opinionated defaults,
+          one visible lifecycle, explicit risk channels, safe recovery, and AI agents that can
+          diagnose and change it. It is not a desktop installer: each part has one job.
+        </p>
+        <dl class="roles">
+          <div><dt>fiefd</dt><dd>Declares the packages, configuration, profiles, and signed releases you want.</dd></div>
+          <div><dt><a href="https://github.com/frdminc/tendcf">tendcf</a></dt><dd>Compiles, signs, validates, and converges. Also handles health checks and consent.</dd></div>
+          <div><dt><a href="https://github.com/getpaseo/paseo">Paseo</a></dt><dd>Keeps the inventory of hosts and AI agents and gives you operational control.</dd></div>
+          <div><dt>Channels</dt><dd>Stable signed pins, release-candidate canaries, approved edge builds, and a live-checkout developer mode.</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="status" class="status">
+      <div class="wrap">
+        <h2 class="section-title">Where things stand</h2>
+        <ol class="timeline">
+          <li class="done">
+            <h3>Wave 0: Architecture</h3>
+            <p>Topology, VM-less design, and the owner's rulings are complete.</p>
+          </li>
+          <li class="active">
+            <h3>Wave 1: First macOS canary</h3>
+            <p>Shared modules are being extracted, alongside <code>tendcf</code> Phase 1. That phase has three steps: signed dry-run on a Mac, a consent-gated canary on a throwaway Mac, then gated daily-driver apply for one user.</p>
+          </li>
+          <li>
+            <h3>Phase 2: Wider coverage</h3>
+            <p>Nix module options, Android, an event-joined log archive, a safety score, and a terminal UI.</p>
+          </li>
+          <li>
+            <h3>Waves 2–4: Consolidation</h3>
+            <p>History-preserving monorepo imports, sparse-checkout profiles, <code>nix-darwin</code>, and Linux/Omarchy hosts.</p>
+          </li>
+          <li>
+            <h3>Wave 5: Open contribution</h3>
+            <p>Public contribution opens once a click-through copyright assignment is in place.</p>
+          </li>
+        </ol>
+        <p class="more">Progress is tracked in issues <a href="https://github.com/frdminc/fiefd/issues/2">#2</a>–<a href="https://github.com/frdminc/fiefd/issues/6">#6</a>.</p>
+      </div>
+    </section>
+
+    <section id="projects" class="projects">
+      <div class="wrap">
+        <h2 class="section-title">The projects</h2>
+        <div class="grid three cards">
+          <a class="card" href="https://github.com/frdminc/tendcf">
+            <h3>tendcf</h3>
+            <p>Signed, see-and-refuse configuration compiler and validator built on CFEngine.</p>
+          </a>
+          <a class="card" href="https://github.com/frdminc/djbclark-ade">
+            <h3>djbclark-ade</h3>
+            <p>Agent development environment: routing, fan-out, skills, and fleet tooling.</p>
+          </a>
+          <a class="card" href="https://github.com/frdminc/aiuse">
+            <h3>aiuse</h3>
+            <p>Ranks which AI coding subscription quotas to use first, before they reset.</p>
+          </a>
+          <a class="card" href="https://github.com/frdminc/handqa">
+            <h3>handqa</h3>
+            <p>Human-in-the-loop QA on real Android devices: spoken prompts, an overlay bar, recording, and an MCP server.</p>
+          </a>
+          <a class="card" href="https://github.com/frdminc/sudo-secretspec">
+            <h3>sudo-secretspec</h3>
+            <p>Privilege-separated secret broker. Credentials are only ever named, never stored in config.</p>
+          </a>
+          <a class="card" href="https://github.com/frdminc/fiefd">
+            <h3>fiefd</h3>
+            <p>The hub: architecture plan, project inventory, and the future unified repository.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="principles">
+      <div class="wrap">
+        <h2 class="section-title">Ground rules</h2>
+        <ul class="rules">
+          <li><strong>Fail closed.</strong> An inconclusive check never counts as a pass.</li>
+          <li><strong>No self-approval.</strong> Synthesized or repaired proposals never auto-approve.</li>
+          <li><strong>Secrets by name only.</strong> Configuration names credentials. It never contains them.</li>
+          <li><strong>Honest boundaries.</strong> The same user ID is not a sandbox. When something must be truly disposable, use a microVM.</li>
+          <li><strong>Free software.</strong> Every component keeps its own license: GPL-3.0-or-later, Apache-2.0, or MIT, laid out per REUSE.</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>fiefd is a <a href="https://github.com/frdminc">Freedom Included</a> project. Source and documentation live at <a href="https://github.com/frdminc/fiefd">github.com/frdminc/fiefd</a>.</p>
+      <p>Found a security issue? Report it through <a href="https://github.com/frdminc/fiefd/security/advisories/new">private vulnerability reporting</a>.</p>
+    </div>
+  </footer>
+</body>
+</html>
