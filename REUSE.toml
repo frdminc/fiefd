@@ -1,0 +1,24 @@
+# SPDX-FileCopyrightText: 2026 Freedom Included / Daniel Joseph Barnhart Clark
+# SPDX-License-Identifier: CC0-1.0
+#
+# REUSE 3.x licensing metadata for the fiefd hub (https://reuse.software/spec-3.3/).
+# Hub-level files are GPL-3.0-or-later (operator ruling 2026-12-10, fiefd#2).
+# The default covers only first-party hub paths (`*` does not cross `/`), so
+# any file elsewhere (Ring 1 projects/<name>/, Ring 2 modules/<name>/, or a
+# new top-level directory) fails `reuse lint` until it carries its own SPDX
+# header or nested REUSE.toml: imports fail closed instead of silently
+# inheriting GPL-3.0-or-later. Add a new first-party directory here on purpose.
+# When several annotations match a file, the last matching one applies.
+
+version = 1
+
+[[annotations]]
+path = ["*", ".github/**", "docs/**", "site/**"]
+SPDX-FileCopyrightText = "2026 Freedom Included / Daniel Joseph Barnhart Clark"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# Trivial configuration with no creative content.
+[[annotations]]
+path = [".gitignore", ".ignore", ".github/CODEOWNERS"]
+SPDX-FileCopyrightText = "2026 Freedom Included / Daniel Joseph Barnhart Clark"
+SPDX-License-Identifier = "CC0-1.0"

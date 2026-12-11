@@ -39,6 +39,10 @@ jobs:
               "README.md",
               "AGENTS.md",
               "SECURITY.md",
+              "LICENSE",
+              "REUSE.toml",
+              "LICENSES/GPL-3.0-or-later.txt",
+              "LICENSES/CC0-1.0.txt",
               ".gitignore",
               ".ignore",
               ".github/CODEOWNERS",
@@ -86,5 +90,8 @@ jobs:
           print(f"All checks passed across {len(md_files)} markdown files.")
           PY
 
+      - name: Verify REUSE licensing compliance
+        run: pipx run --spec 'reuse[charset-normalizer]==6.3.0' reuse lint
+
       - name: Run zizmor GitHub Actions static analysis
-        run: pipx run zizmor --offline .
+        run: pipx run --spec 'zizmor==1.33.1' zizmor --offline .
