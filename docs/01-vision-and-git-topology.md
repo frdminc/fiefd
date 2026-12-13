@@ -62,7 +62,6 @@ frdminc/fiefd (Wave 1 execution repo -> Ring 1 hub; REUSE/SPDX LICENSES/)
 ├── projects/                     # RING 1: Leaf first-party subtrees only (optional, later; git filter-repo history)
 │   ├── paseo-plugin-questions-please/
 │   ├── paseo-runner/
-│   ├── autojs6-typescript/
 │   └── android-text-integrated-icons/
 │
 ├── modules/                      # RING 2: Minimal independent first-party repos / submodules (handqa precedent)
@@ -81,7 +80,7 @@ frdminc/fiefd (Wave 1 execution repo -> Ring 1 hub; REUSE/SPDX LICENSES/)
 #      fleet-apply-report/v1; consumers will vendor the files + a fiefd-schemas.lock, no submodule; created 2026-12-12).
 #   The upstream secretspec schema (https://secretspec.dev/schema/secretspec.schema.json) is vendored with its SHA-256 recorded here; validation uses only the vendored copy.
 # RING 3: Patched third-party forks also stay in manifests/topology.toml
-#   -> sudo-secretspec, ShizukuPlus (absorbs ShizukuTendCF), Obtainium, AutoJs6, paseo,
+#   -> sudo-secretspec, ShizukuPlus (absorbs ShizukuTendCF), Obtainium, paseo,
 #      paseo-plugins-{omercnet,gpambrozio}, paseo-{baton,session-recovery,transcript-search},
 #      CodexBar, core, libntech, termux-packages, bcfg3, Graft, rtk, plocate-macos,
 #      bottom, hermes-agent, cline, litellm, firecrawl, etc. (as sibling checkouts on disk).
