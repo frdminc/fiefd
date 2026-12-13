@@ -13,7 +13,7 @@ Wave 0 is complete and Wave 1 is in progress alongside standalone [`tendcf` Phas
 | `tendcf#150` and Schema v11 user-scope milestone | **Done:** PR #150 merged 2026-12-01; #156 closed 2026-12-03 after all six v11 PRs merged. |
 | `sudo-secretspec#26/#20/#22/#9` | **Done:** #26/#22 merged; #20/#9 closed. |
 | ADE consent self-approval guard | **Done:** `djbclark-ade#1202` excludes fiefd/tendcf consent, CLI, and state paths (P6). |
-| `aiuse#64/#66/#67/#68` | **Pending:** `#64`/`#66` open PRs; `#67`/`#68` open issues. |
+| `aiuse#64/#66/#67/#68` | **Pending (checked 2026-12-13):** `#64` is an open PR with a merge conflict (needs a rebase; `test` and `semgrep` pass; no activity since 2026-11-18); `#66` is an open, mergeable PR whose `test` check fails; `#67`/`#68` are open issues with no PRs. |
 | `aiuse` + Homebrew tap ownership and releases | **Done:** both repos live under `frdminc`; `aiuse#78`, PyPI Trusted Publishing (`5.10.0`), and tap update are complete. |
 | `core` + `libntech` ownership & consumer update | **Done:** `frdminc/core`, `frdminc/libntech`, and `frdminc/tendcf#168` are merged (`#170` repins `overlay/fork.json`). |
 | `frdminc/djbclark-ade` org transfer | **Done:** canonical repo is [`frdminc/djbclark-ade`](https://github.com/frdminc/djbclark-ade). |
@@ -61,7 +61,7 @@ The product frame is **Omarchy for the agent fleet**: opinionated profiles, one 
 
 ### 1.4 `frdminc/sudo-secretspec` & `djbclark/secretspec-sqlite`
 - **Adopt `ci-offload` Post-`#21`/`#22`/`#26`:** With `sudo-secretspec` PRs `#21`, `#22`, and `#26` merged (and `#20` closed), adopt the unified `ci-offload` script/Action (avoiding nested `.gitmodules` inside the upstream fork layout). Do **not** force `packaging/release.py` (`2,209` lines) into a shared Python package with `aiuse`.
-- **Archive `djbclark/secretspec-sqlite`:** Confirm all unique commits and issues `#1`–`#2` are tracked under `frdminc/sudo-secretspec`, then archive `secretspec-sqlite`.
+- **Archive `djbclark/secretspec-sqlite`: hold.** The 2026-12-13 check fails the precondition: `secretspec-sqlite` `main` is 19 commits ahead of and diverged from `frdminc/sudo-secretspec` `sudo-main` (844 behind), its issues `#1`–`#2` are still open, and it carries the patch series (`upstream/0001`, `0002`) for the open upstream PR [`cachix/secretspec#487`](https://github.com/cachix/secretspec/pull/487). The sqlite provider code itself is already in `sudo-main` (`secretspec/src/provider/sqlite.rs`). Re-check and archive only after `#487` resolves and the issues are tracked or closed.
 - **Align `#14`/`#16` on Wire Schema (`#9` Closed):** Implement append-only audit shipping (`#14`/`#16`) natively in Rust against the `append-ledger.v1` schema and vectors vendored from `frdminc/fiefd-schemas` via a `fiefd-schemas.lock` into `tests/fixtures` (no CPython dependency, no submodule). Historical get-latency issue `#9` is closed; any future resident socket broker switching auth off `sudo` still needs its own security review (`docs/06`). Keep `sudo-secretspec` **strictly outside** `fief` capsule teardown.
 
 ### 1.5 Android Stack (`ShizukuPlus`, `ShizukuTendCF`, `Obtainium`, `handqa`; `AutoJs6` inactive)
