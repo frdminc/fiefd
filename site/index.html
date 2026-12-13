@@ -225,7 +225,7 @@
         <div class="grid three cards">
           <a class="card" href="https://github.com/frdminc/paseo-plugin-questions-please">
             <h3>paseo-plugin-questions-please</h3>
-            <p>Paseo plugin that jumps you to the next agent waiting for your input.</p>
+            <p>Our original Paseo plugin for jumping to the next agent waiting for your input. It is in the official plugin registry; multi-host support is in progress.</p>
           </a>
           <a class="card" href="https://github.com/frdminc/handqa">
             <h3>handqa</h3>
@@ -246,7 +246,7 @@
           These are other people's projects that our subsystems depend on, run from our own forks. Each fork
           usually carries fixes or features we are offering back upstream. The registry will pin each to an exact,
           tested commit. On purpose, this list leaves out forks we keep but don't currently run (such as
-          termux-packages, bcfg3, and paseo-transcript-search) and forks used only to send pull requests upstream.
+          termux-packages, bcfg3, AutoJs6, and paseo-transcript-search) and forks used only to send pull requests upstream.
         </p>
         <div class="dep-grid">
           <div class="dep-group">
@@ -255,14 +255,14 @@
               <li><a class="dn" href="https://github.com/frdminc/paseo">paseo</a> <span class="up">fork of <a href="https://github.com/getpaseo/paseo">getpaseo/paseo</a></span><span class="dr">The agent harness djbclark-ade uses to run and coordinate agents; aiuse also reads its usage report. Our build carries fixes we are offering upstream.</span></li>
               <li><a class="dn" href="https://github.com/frdminc/hermes-agent">hermes-agent</a> <span class="up">fork of <a href="https://github.com/NousResearch/hermes-agent">NousResearch/hermes-agent</a></span><span class="dr">Personal AI agent, messaging gateway, and ACP runtime, carrying local ACP and reliability fixes ahead of upstream.</span></li>
               <li><a class="dn" href="https://github.com/frdminc/litellm">litellm</a> <span class="up">fork of <a href="https://github.com/BerriAI/litellm">BerriAI/litellm</a></span><span class="dr">Model proxy used for fallback routing and custom provider integrations.</span></li>
-              <li><a class="dn" href="https://github.com/frdminc/pi-goal">pi-goal</a> <span class="up">fork of <a href="https://github.com/Michaelliv/pi-goal">Michaelliv/pi-goal</a></span><span class="dr">Extension for the Pi coding agent that paces long-running goals.</span></li>
+              <li><a class="dn" href="https://github.com/frdminc/pi-goal">pi-goal</a> <span class="up">fork of <a href="https://github.com/Michaelliv/pi-goal">Michaelliv/pi-goal</a></span><span class="dr">Extension for the Pi coding agent that keeps long-running goals going. Our changes pace automatic continuations, back off when idle, and pause a goal after repeated idle turns.</span></li>
             </ul>
           </div>
           <div class="dep-group">
             <h3>Paseo plugins</h3>
             <ul>
               <li><a class="dn" href="https://github.com/frdminc/paseo-baton">paseo-baton</a> <span class="up">fork of <a href="https://github.com/dennyferra/paseo-baton">dennyferra/paseo-baton</a></span><span class="dr">Writes a handoff document when an agent goes idle.</span></li>
-              <li><a class="dn" href="https://github.com/frdminc/paseo-session-recovery">paseo-session-recovery</a> <span class="up">fork of <a href="https://github.com/sm1ee/paseo-session-recovery">sm1ee/paseo-session-recovery</a></span><span class="dr">Recovers agent sessions after a crash.</span></li>
+              <li><a class="dn" href="https://github.com/frdminc/paseo-session-recovery">paseo-session-recovery</a> <span class="up">fork of <a href="https://github.com/sm1ee/paseo-session-recovery">sm1ee/paseo-session-recovery</a></span><span class="dr">Recovers interrupted Paseo sessions after a daemon restart. Our changes add native goal support for Pi, Antigravity, and Hermes.</span></li>
             </ul>
           </div>
           <div class="dep-group">
@@ -271,16 +271,14 @@
               <li><a class="dn" href="https://github.com/frdminc/sudo-secretspec">sudo-secretspec</a> <span class="up">fork of <a href="https://github.com/cachix/secretspec">cachix/secretspec</a></span><span class="dr">Our privilege-separated secrets broker, described above.</span></li>
               <li><a class="dn" href="https://github.com/frdminc/core">core</a> <span class="up">fork of <a href="https://github.com/cfengine/core">cfengine/core</a></span><span class="dr">CFEngine, the engine tendcf drives. Patches are kept as a tracked overlay and offered upstream.</span></li>
               <li><a class="dn" href="https://github.com/frdminc/libntech">libntech</a> <span class="up">fork of <a href="https://github.com/NorthernTechHQ/libntech">NorthernTechHQ/libntech</a></span><span class="dr">CFEngine's utility library, patched alongside core.</span></li>
-              <li><a class="dn" href="https://github.com/frdminc/ShizukuPlus">ShizukuPlus</a> <span class="up">fork of <a href="https://github.com/Itsfitts/ShizukuPlus">Itsfitts/ShizukuPlus</a></span><span class="dr">Privileged-API helper for Android phones without root. Android integration with owner-consented releases is planned for Phase 2.</span></li>
-              <li><a class="dn" href="https://github.com/frdminc/Obtainium">Obtainium</a> <span class="up">fork of <a href="https://github.com/ImranR98/Obtainium">ImranR98/Obtainium</a></span><span class="dr">Android app updates straight from the source; a planned fleet-profile consumer.</span></li>
-              <li><a class="dn" href="https://github.com/frdminc/AutoJs6">AutoJs6</a> <span class="up">fork of <a href="https://github.com/SuperMonster003/AutoJs6">SuperMonster003/AutoJs6</a></span><span class="dr">Android scripting; a planned fleet-profile consumer.</span></li>
+              <li><a class="dn" href="https://github.com/frdminc/ShizukuPlus">ShizukuPlus</a> <span class="up">fork of <a href="https://github.com/Itsfitts/ShizukuPlus">Itsfitts/ShizukuPlus</a></span><span class="dr">Gives Android apps access to privileged APIs without root. We maintain fleet-specific changes and run our signed release on managed Android devices today.</span></li>
+              <li><a class="dn" href="https://github.com/frdminc/Obtainium">Obtainium</a> <span class="up">fork of <a href="https://github.com/ImranR98/Obtainium">ImranR98/Obtainium</a></span><span class="dr">Android app updates straight from the source. Our build adds headless JSON fleet profiles and deep-link automation; the generic deep-link actions are proposed upstream.</span></li>
             </ul>
           </div>
           <div class="dep-group">
-            <h3>Usage and tools</h3>
+            <h3>Tools</h3>
             <ul>
-              <li><a class="dn" href="https://github.com/frdminc/CodexBar">CodexBar</a> <span class="up">fork of <a href="https://github.com/steipete/CodexBar">steipete/CodexBar</a></span><span class="dr">Multi-provider usage probe and menu-bar display that aiuse reads.</span></li>
-              <li><a class="dn" href="https://github.com/frdminc/bottom">bottom</a> <span class="up">fork of <a href="https://github.com/ClementTsang/bottom">ClementTsang/bottom</a></span><span class="dr">Process and system monitor.</span></li>
+              <li><a class="dn" href="https://github.com/frdminc/bottom">bottom</a> <span class="up">fork of <a href="https://github.com/ClementTsang/bottom">ClementTsang/bottom</a></span><span class="dr">Process and system monitor. Our build adds a split process command column with shortened working directories, search by working directory, expandable process groups, and rolling resource averages.</span></li>
             </ul>
           </div>
         </div>
@@ -292,7 +290,7 @@
         <h2 class="section-title">External dependencies</h2>
         <p class="section-lede">
           Third-party software our subsystems use without carrying changes of our own. For a few of these (graft,
-          rtk, Firecrawl, and some Paseo plugins) we also keep a fork, but only for sending fixes upstream.
+          rtk, Firecrawl, CodexBar, and some Paseo plugins) we also keep a fork, but only for sending fixes upstream.
           Thank you to everyone who builds and maintains these.
         </p>
         <div class="dep-grid">
@@ -328,6 +326,7 @@
           <div class="dep-group">
             <h3>Usage and quota</h3>
             <ul>
+              <li><a class="dn" href="https://github.com/steipete/CodexBar">CodexBar</a><span class="dr">Multi-provider usage probe and menu-bar display that aiuse reads.</span></li>
               <li><a class="dn" href="https://github.com/realiti4/claude-swap">cswap</a><span class="dr">Usage limits across several Claude accounts.</span></li>
               <li><a class="dn" href="https://github.com/junhoyeo/tokscale">tokscale</a><span class="dr">Independent subscription-quota reader; aiuse's preferred Copilot source.</span></li>
             </ul>
@@ -338,7 +337,7 @@
               <li><a class="dn" href="https://docs.astral.sh/uv/">uv</a><span class="dr">Python tool and package installs.</span></li>
               <li><a class="dn" href="https://just.systems">just</a><span class="dr">Task runner.</span></li>
               <li><a class="dn" href="https://pypi.org/project/kokoro-cli/">kokoro-cli</a><span class="dr">Offline text-to-speech for prompts and alerts.</span></li>
-              <li><a class="dn" href="https://github.com/firerpa/lamda">FIRERPA (lamda)</a><span class="dr">Drives Android phones without root for guided QA.</span></li>
+              <li><a class="dn" href="https://github.com/firerpa/lamda">FIRERPA (lamda)</a><span class="dr">Supports guided QA on unrooted Android devices; handqa pins the upstream client.</span></li>
               <li><a class="dn" href="https://github.com/Genymobile/scrcpy">scrcpy</a><span class="dr">Android screen mirroring and recording.</span></li>
               <li><a class="dn" href="https://developer.android.com/tools/adb">adb</a><span class="dr">Android device control.</span></li>
               <li><a class="dn" href="https://ffmpeg.org">FFmpeg</a><span class="dr">Video assembly for QA recordings.</span></li>
