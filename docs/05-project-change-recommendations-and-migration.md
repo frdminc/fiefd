@@ -18,7 +18,8 @@ Wave 0 is complete and Wave 1 is in progress alongside standalone [`tendcf` Phas
 | `core` + `libntech` ownership & consumer update | **Done:** `frdminc/core`, `frdminc/libntech`, and `frdminc/tendcf#168` are merged (`#170` repins `overlay/fork.json`). |
 | `frdminc/djbclark-ade` org transfer | **Done:** canonical repo is [`frdminc/djbclark-ade`](https://github.com/frdminc/djbclark-ade). |
 | Shizuku consolidation | **Pending:** ShizukuTendCF#44 remains open; ShizukuTendCF is not yet archived. |
-| `frdminc/ci-offload` and `frdminc/fiefd-schemas` | **Pending:** neither repo exists yet (`fiefd-schemas` is the Apache-2.0 wire-schema repo ruled 2026-12-10, replacing `modules/schemas/`). |
+| `frdminc/ci-offload` | **Pending:** the repo does not exist yet. |
+| `frdminc/fiefd-schemas` | **Created 2026-12-13** (the Apache-2.0 wire-schema repo ruled 2026-12-10, replacing `modules/schemas/`): `append-ledger/v1` (`fiefd-schemas#1`), `fleet-profile/v1` + `fleet-apply-report/v1` (`fiefd-schemas#2`), with golden vectors checked offline in CI. Draft pre-release `v0.1.0` cut 2026-12-13; drafts until the first `v1.0.0` tag; consumers (`tendcf`, `sudo-secretspec`, `ShizukuPlus`) vendor and lock next. |
 | MIT/SIPB extraction | **Pending:** the corrected Ruling 7 site/backend extraction has no completion record; the skill-location correction itself landed in fiefd#1. |
 | `tendcf#98` workspace layout | **Pending:** issue remains open. |
 | Ring 1 imports | **Not started:** no `projects/` import tree exists. **MODIFY (2026-12-10):** `tendcf` and `djbclark-ade` are never imported; only optional leaf-project imports (Paseo plugins) remain possible. |
@@ -65,7 +66,7 @@ The product frame is **Omarchy for the agent fleet**: opinionated profiles, one 
 
 ### 1.5 Android Stack (`ShizukuPlus`, `ShizukuTendCF`, `Obtainium`, `AutoJs6`, `handqa`)
 - **Finish `ShizukuTendCF` Consolidation & Archive:** Merge `PR #44` (`github-ci-run` portability via `ci-offload`), port remaining fixes (`#26`, `#29`, `#30`, `#31`, `#47`) onto `frdminc/ShizukuPlus`, replace hardcoded signer digests with signed/configurable policy conforming to `fleet-profile.v1`, verify `git log` reachability of unique commits on `ShizukuPlus`, and archive `frdminc/ShizukuTendCF`.
-- **`Obtainium` & `AutoJs6`:** Align `FleetProfileActivity.kt` / `FLEET_PROFILE.md` onto the shared `fleet-profile.v1` schema + conformance fixtures vendored from `frdminc/fiefd-schemas` via `fiefd-schemas.lock` (`ShizukuPlus`: `src/test/resources` + one JVM test; without introducing a cross-license Gradle submodule dependency that complicates upstream PRs).
+- **`Obtainium` & `AutoJs6`:** Align `FleetProfileActivity.kt` / `FLEET_PROFILE.md` onto the shared `fleet-profile/v1` schema (each app adding its own app profile) + conformance vectors vendored from `frdminc/fiefd-schemas` via `fiefd-schemas.lock` (`ShizukuPlus`: `src/test/resources` + one JVM test; without introducing a cross-license Gradle submodule dependency that complicates upstream PRs).
 - **`frdminc/handqa`:** Retain `handqa` as our flagship `GPL-3.0-or-later` Ring 2 standalone submodule; expose its `ADB_TARGET` / `.adb-serial` + `ro.serialno` `flock` lock cleanly for Android device smoke checks.
 
 ### 1.6 `paseo`, Paseo Plugins, & CFEngine Forks

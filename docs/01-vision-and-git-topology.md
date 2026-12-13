@@ -77,8 +77,8 @@ frdminc/fiefd (Wave 1 execution repo -> Ring 1 hub; REUSE/SPDX LICENSES/)
 #   (MODIFY 2026-12-10; no filter-repo import):
 #   -> tendcf (compiler, schemas, CFEngine policy, tendcf-validate; keeps its own per-repo trust model),
 #      djbclark-ade (agent routing, Paseo plugins, hooks, skills; MIT/SIPB-specific skills moved to MIT Forgejo),
-#      frdminc/fiefd-schemas (Apache-2.0 wire JSON schemas + vectors: append-ledger.v1, fleet-profile.v1;
-#      consumers vendor the files + a fiefd-schemas.lock, no submodule; planned, Wave 1).
+#      frdminc/fiefd-schemas (Apache-2.0 wire JSON schemas + vectors: append-ledger/v1, fleet-profile/v1,
+#      fleet-apply-report/v1; consumers vendor the files + a fiefd-schemas.lock, no submodule; created 2026-12-13).
 #   The upstream secretspec schema (https://secretspec.dev/schema/secretspec.schema.json) is vendored with its SHA-256 recorded here; validation uses only the vendored copy.
 # RING 3: Patched third-party forks also stay in manifests/topology.toml
 #   -> sudo-secretspec, ShizukuPlus (absorbs ShizukuTendCF), Obtainium, AutoJs6, paseo,
