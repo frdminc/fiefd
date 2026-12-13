@@ -82,7 +82,7 @@ frdminc/fiefd (Wave 1 execution repo -> Ring 1 hub; REUSE/SPDX LICENSES/)
 # RING 3: Patched third-party forks also stay in manifests/topology.toml
 #   -> sudo-secretspec, ShizukuPlus (absorbs ShizukuTendCF), Obtainium, paseo,
 #      paseo-plugins-{omercnet,gpambrozio}, paseo-{baton,session-recovery,transcript-search},
-#      CodexBar, core, libntech, termux-packages, bcfg3, Graft, rtk, plocate-macos,
+#      core, libntech, termux-packages, bcfg3, Graft, rtk, plocate-macos,
 #      bottom, hermes-agent, cline, litellm, firecrawl, etc. (as sibling checkouts on disk).
 ```
 

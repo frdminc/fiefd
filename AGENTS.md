@@ -32,7 +32,7 @@ Wave 0 architecture and rulings are complete. Wave 1 is in progress as of 2026-1
 |---|---|---|---|
 | **Ring 1** | `projects/<name>/` | Native monorepo subtrees (`git filter-repo` history preserved), optional/later | Leaf first-party projects only (`paseo-plugin-questions-please`, `paseo-runner`, `android-text-integrated-icons`); never `tendcf`/`djbclark-ade` |
 | **Ring 2** | `modules/<name>/` | Independent first-party repos / submodules (`handqa` model) | Standalone tools with external consumers (`frdminc/handqa`, `frdminc/aiuse`, narrowed `frdminc/ci-offload` scripts/Action); permissive wire JSON schemas are separate `frdminc/fiefd-schemas` (Apache-2.0; registry entry, no gitlink) |
-| **Registry (Ring 3)** | `manifests/topology.toml` | Declarative registry + protected `fiefd-pin/<date>` tags (no `vendor/` gitlinks) | Standalone first-party repos (`tendcf`, `djbclark-ade` after moving MIT/SIPB-specific skills to MIT Forgejo) and patched third-party forks (`sudo-secretspec`, `ShizukuPlus`, `Obtainium`, `paseo`, `CodexBar`, `core`, `libntech`, etc.) maintained as sibling checkouts so linked worktrees never trigger Git's `git-worktree` submodule hazards |
+| **Registry (Ring 3)** | `manifests/topology.toml` | Declarative registry + protected `fiefd-pin/<date>` tags (no `vendor/` gitlinks) | Standalone first-party repos (`tendcf`, `djbclark-ade` after moving MIT/SIPB-specific skills to MIT Forgejo) and patched third-party forks (`sudo-secretspec`, `ShizukuPlus`, `Obtainium`, `paseo`, `core`, `libntech`, etc.) maintained as sibling checkouts so linked worktrees never trigger Git's `git-worktree` submodule hazards |
 
 ### Sparse-Checkout & Worktree Rules
 

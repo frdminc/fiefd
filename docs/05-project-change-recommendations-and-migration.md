@@ -70,7 +70,7 @@ The product frame is **Omarchy for the agent fleet**: opinionated profiles, one 
 - **`frdminc/handqa`:** Retain `handqa` as our flagship `GPL-3.0-or-later` Ring 2 standalone submodule; expose its `ADB_TARGET` / `.adb-serial` + `ro.serialno` `flock` lock cleanly for Android device smoke checks.
 
 ### 1.6 `paseo`, Paseo Plugins, & CFEngine Forks
-- **Registry Enrollment:** Keep `frdminc/paseo` (`PRs #8–#12`, Build 5 `paseo-nix`), plugin forks (`paseo-plugins-*`, `paseo-baton`, `paseo-session-recovery`, `paseo-transcript-search`), `CodexBar`, `hermes-agent`, `core`, and `libntech` (all transferred to frdminc) as independent sibling forks tracked in `manifests/topology.toml` with `fiefd-pin/<date>` tags.
+- **Registry Enrollment:** Keep `frdminc/paseo` (`PRs #8–#12`, Build 5 `paseo-nix`), plugin forks (`paseo-plugins-*`, `paseo-baton`, `paseo-session-recovery`, `paseo-transcript-search`), `hermes-agent`, `core`, and `libntech` (all transferred to frdminc) as independent sibling forks tracked in `manifests/topology.toml` with `fiefd-pin/<date>` tags.
 - **First-Party Paseo Plugins -> Optional Ring 1 (later):** `paseo-plugin-questions-please` (`PR #1`) and `paseo-runner` (with shared `fief-paseo-runtime`) may still be imported into `projects/` later if their tests repeatedly need coordinated changes (Paseo already installs directly from subdirectories via `git:owner/repo:subdir`); until then they stay standalone.
 - **`frdminc/START-HERE-djbclark-frdminc`:** Add `frdminc/fiefd` to `README.md` once published and update archived pointers as each consolidation wave completes.
 
