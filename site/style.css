@@ -153,3 +153,23 @@ h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
 
 /* 404 */
 .notfound { min-height: 60vh; display: grid; align-content: center; }
+
+/* Subsystems */
+.subsys-grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr)); }
+.subsys {
+  background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 1.5rem 1.5rem 1.25rem; display: flex; flex-direction: column; scroll-margin-top: 5rem;
+}
+.subsys header { display: flex; align-items: baseline; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; margin-bottom: 0.6rem; }
+.subsys h3 { font: 700 1.3rem/1.2 var(--mono); margin: 0; }
+.subsys h3 a { text-decoration: none; }
+.subsys .kind { font: 600 0.75rem/1 var(--font); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); }
+.subsys .what { margin: 0 0 0.85rem; }
+.subsys ul { margin: 0 0 0.9rem; padding-left: 1.15rem; color: var(--muted); font-size: 0.96rem; }
+.subsys li { margin: 0.35rem 0; }
+.subsys .fit { margin: 0 0 0.75rem; font-size: 0.96rem; }
+.subsys .state { margin: auto 0 0; padding-top: 0.85rem; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.9rem; }
+.pill { display: inline-block; font: 600 0.72rem/1 var(--font); text-transform: uppercase; letter-spacing: 0.06em; padding: 0.3rem 0.55rem; border-radius: 999px; margin-right: 0.4rem; vertical-align: 0.08em; }
+.pill.ok { background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand); }
+.pill.wip { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
+.also-title { margin: 2.5rem 0 1rem; font: 600 1.25rem/1.2 var(--serif); }

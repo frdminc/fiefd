@@ -26,7 +26,7 @@
       <nav aria-label="Primary">
         <a href="#how">How it works</a>
         <a href="#status">Status</a>
-        <a href="#projects">Projects</a>
+        <a href="#subsystems">Subsystems</a>
         <a href="https://github.com/frdminc/fiefd">GitHub</a>
       </nav>
     </div>
@@ -139,33 +139,92 @@
       </div>
     </section>
 
-    <section id="projects" class="projects">
+    <section id="subsystems" class="subsystems">
       <div class="wrap">
-        <h2 class="section-title">The projects</h2>
+        <h2 class="section-title">The subsystems</h2>
+        <p class="section-lede">
+          fiefd is made of separate projects, each with its own repository and license, and each with one job.
+          fiefd pins tested versions of them together in its registry. In short: <strong>aiuse</strong> says which AI
+          capacity is free, <strong>djbclark-ade</strong> puts agents to work on it, <strong>sudo-secretspec</strong>
+          gives them credentials without exposing them, and <strong>tendcf</strong> turns approved changes into
+          configured machines.
+        </p>
+
+        <div class="subsys-grid">
+          <article class="subsys" id="tendcf">
+            <header>
+              <h3><a href="https://github.com/frdminc/tendcf">tendcf</a></h3>
+              <span class="kind">Configuration engine</span>
+            </header>
+            <p class="what">Configuration management for a mixed, sometimes-offline fleet of Macs, Linux machines, and Android phones. AI agents write most of the changes, and the owner of each device reads them in plain language and can refuse them.</p>
+            <ul>
+              <li><code>tendcf compile</code> turns a site description (YAML, or Nix through a frontend plugin) into one canonical Goal File per machine, with conflicts checked before anything ships.</li>
+              <li><code>tendcf-validate</code> checks the signature and asks for the owner's consent before applying anything. It can also show a preview without saving anything.</li>
+              <li>CFEngine applies the changes, with a small set of patches that are tracked and released.</li>
+            </ul>
+            <p class="fit"><strong>In fiefd:</strong> the engine everything else rides on.</p>
+            <p class="state"><span class="pill wip">In progress</span> The compiler, schemas, and a non-persisting preview exist. On-device apply and the consent prompt are being built in Phase 1. GPL-3.0-or-later.</p>
+          </article>
+
+          <article class="subsys" id="secretspec">
+            <header>
+              <h3><a href="https://github.com/frdminc/sudo-secretspec">sudo-secretspec</a></h3>
+              <span class="kind">Secrets</span>
+            </header>
+            <p class="what">A privilege-separated fork of <a href="https://secretspec.dev">SecretSpec</a>. Agents can use passwords and API keys without being able to read the store that holds them.</p>
+            <ul>
+              <li><code>sudo-secretspec run --reason "…" -- command</code> hands secrets to a single child process. There is deliberately no command that dumps the store.</li>
+              <li>Every action is written to an audit log that never contains secret values. If logging fails, the action stops.</li>
+              <li>Separate credential pools, encrypted backups, and a read-only <code>doctor</code> health check.</li>
+            </ul>
+            <p class="fit"><strong>In fiefd:</strong> configuration only ever names a secret, and this broker supplies the value.</p>
+            <p class="state"><span class="pill ok">Released</span> Builds tagged <code>0.21.1-sudo.N</code> via Homebrew, a signed APT repo, and a NixOS module. Apache-2.0.</p>
+          </article>
+
+          <article class="subsys" id="aiuse">
+            <header>
+              <h3><a href="https://github.com/frdminc/aiuse">aiuse</a></h3>
+              <span class="kind">AI capacity</span>
+            </header>
+            <p class="what">A terminal tool that checks every AI coding subscription you pay for and tells you which capacity to use before it resets and is lost.</p>
+            <ul>
+              <li><code>aiuse</code> prints one table covering 5-hour, weekly, and monthly windows, showing how much is used, how much is left, time to reset, and pace.</li>
+              <li>Scores each pool from 0 to 99 by how much paid capacity is about to expire. <code>aiuse --json</code> and <code>aiuse suggest</code> give the same information to agents and routers.</li>
+              <li>Reads existing usage tools instead of scraping billing pages, and gets its keys through sudo-secretspec.</li>
+            </ul>
+            <p class="fit"><strong>In fiefd:</strong> tells the agent fleet which models it can afford to run right now.</p>
+            <p class="state"><span class="pill ok">Released</span> 5.10.0 on PyPI, a Homebrew tap, a Nix flake, and <code>.deb</code>. MIT.</p>
+          </article>
+
+          <article class="subsys" id="ade">
+            <header>
+              <h3><a href="https://github.com/frdminc/djbclark-ade">djbclark-ade</a></h3>
+              <span class="kind">Agent environment</span>
+            </header>
+            <p class="what">An agent development environment that runs many AI coding agents as one team, with shared skills, routing, dispatch, and review.</p>
+            <ul>
+              <li>Routes each task to a provider, model, and effort level, using live quota readings from aiuse.</li>
+              <li>Links one set of skills into every coding tool, so every agent works from the same playbook.</li>
+              <li>Changes land only through pull requests, behind a required adversarial security review.</li>
+            </ul>
+            <p class="fit"><strong>In fiefd:</strong> the agents that run the fleet, and the first capsule tendcf will install.</p>
+            <p class="state"><span class="pill wip">In daily use</span> No versioned releases yet. Its symlink-and-hook capsule is the first macOS canary. MIT.</p>
+          </article>
+        </div>
+
+        <h3 class="also-title">Also in the fleet</h3>
         <div class="grid three cards">
-          <a class="card" href="https://github.com/frdminc/tendcf">
-            <h3>tendcf</h3>
-            <p>Signed, see-and-refuse configuration compiler and validator built on CFEngine.</p>
-          </a>
-          <a class="card" href="https://github.com/frdminc/djbclark-ade">
-            <h3>djbclark-ade</h3>
-            <p>Agent development environment: routing, fan-out, skills, and fleet tooling.</p>
-          </a>
-          <a class="card" href="https://github.com/frdminc/aiuse">
-            <h3>aiuse</h3>
-            <p>Ranks which AI coding subscription quotas to use first, before they reset.</p>
+          <a class="card" href="https://github.com/getpaseo/paseo">
+            <h3>Paseo</h3>
+            <p>Inventory of hosts and agents, with operational control from desktop or phone.</p>
           </a>
           <a class="card" href="https://github.com/frdminc/handqa">
             <h3>handqa</h3>
             <p>Human-in-the-loop QA on real Android devices: spoken prompts, an overlay bar, recording, and an MCP server.</p>
           </a>
-          <a class="card" href="https://github.com/frdminc/sudo-secretspec">
-            <h3>sudo-secretspec</h3>
-            <p>Privilege-separated secret broker. Credentials are only ever named, never stored in config.</p>
-          </a>
-          <a class="card" href="https://github.com/frdminc/fiefd">
-            <h3>fiefd</h3>
-            <p>The hub: architecture plan, project inventory, and the future unified repository.</p>
+          <a class="card" href="https://github.com/frdminc/fiefd-schemas">
+            <h3>fiefd-schemas</h3>
+            <p>Apache-2.0 wire-format schemas shared between the subsystems. Consumers vendor and lock them.</p>
           </a>
         </div>
       </div>
