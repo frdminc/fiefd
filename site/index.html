@@ -151,10 +151,10 @@
         </p>
 
         <p class="section-lede hub">
-          <strong>fiefd itself</strong> is the hub that ties them into one declaratively managed fleet. It holds the
-          registry, the profiles and docs that describe how the pieces fit together and roll out, and the shared
-          schemas. A single <code>fiefd</code> command-line tool is planned as the one entry point. The registry and
-          the CLI do not exist yet.
+          <strong>fiefd itself</strong> is the hub that ties them into one declaratively managed fleet. Today it holds
+          the docs that describe how the pieces fit together and roll out, and this site. It will also hold the registry
+          of pinned commits and fleet profiles, and a single <code>fiefd</code> command-line tool is planned as the one
+          entry point. None of those exist yet. The shared wire formats live in their own repository, fiefd-schemas.
         </p>
 
         <div class="subsys-grid">
@@ -178,13 +178,13 @@
               <h3><a href="https://github.com/frdminc/sudo-secretspec">sudo-secretspec</a></h3>
               <span class="kind">Secrets</span>
             </header>
-            <p class="what">A privilege-separated fork of <a href="https://secretspec.dev">SecretSpec</a>. Agents can use passwords and API keys without being able to read the store that holds them.</p>
+            <p class="what">A privilege-separated <a href="https://secretspec.dev">SecretSpec</a> companion. Agents use authorized credentials through a broker, without direct access to the vault.</p>
             <ul>
-              <li><code>sudo-secretspec run --reason "…" -- command</code> hands secrets to a single child process. There is deliberately no command that dumps the store.</li>
-              <li>Every action is written to an audit log that never contains secret values. If logging fails, the action stops.</li>
-              <li>Separate credential pools, encrypted backups, and a read-only <code>doctor</code> health check.</li>
+              <li><code>sudo-secretspec run --reason "…" -- command</code> injects credentials into that command’s environment, and declared scopes limit which ones. <code>get</code> and <code>export</code> can print values and are discouraged for agents.</li>
+              <li>Every brokered credential operation must first write an audit entry that contains no secret values.</li>
+              <li>Opt-in encrypted backups, and a read-only <code>doctor</code> health check on supported platforms.</li>
             </ul>
-            <p class="fit"><strong>In fiefd:</strong> configuration only ever names a secret, and this broker supplies the value.</p>
+            <p class="fit"><strong>In fiefd:</strong> configuration can reference secrets by name, and this broker supplies them.</p>
             <p class="state"><span class="pill ok">Released</span> Builds tagged <code>0.21.1-sudo.N</code> via Homebrew, a signed APT repo, and a NixOS module. Apache-2.0.</p>
           </article>
 
@@ -197,7 +197,7 @@
             <ul>
               <li><code>aiuse</code> prints one table covering 5-hour, weekly, and monthly windows, showing how much is used, how much is left, time to reset, and pace.</li>
               <li>Scores each pool from 0 to 99 by how much paid capacity is about to expire. <code>aiuse --json</code> and <code>aiuse suggest</code> give the same information to agents and routers.</li>
-              <li>Reads existing usage tools instead of scraping billing pages, and gets its keys through sudo-secretspec.</li>
+              <li>Reads existing usage tools instead of scraping billing pages, and can get its keys through SecretSpec or sudo-secretspec.</li>
             </ul>
             <p class="fit"><strong>In fiefd:</strong> tells the agent fleet which models it can afford to run right now.</p>
             <p class="state"><span class="pill ok">Released</span> 5.10.0 on PyPI, a Homebrew tap, a Nix flake, and <code>.deb</code>. MIT.</p>
@@ -231,7 +231,7 @@
           </a>
           <a class="card" href="https://github.com/frdminc/fiefd-schemas">
             <h3>fiefd-schemas</h3>
-            <p>Apache-2.0 shared wire formats with test vectors: an append-only audit ledger, fleet profiles, and apply reports. Draft release v0.1.0; designed to be copied and locked rather than installed as a package.</p>
+            <p>Apache-2.0 shared wire formats with test vectors: an append-only audit ledger, fleet profiles, and apply reports. Pre-release v0.1.0 of the draft formats; no project uses them yet. Designed to be copied and locked rather than installed as a package.</p>
           </a>
         </div>
       </div>
