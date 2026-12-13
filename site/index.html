@@ -144,8 +144,8 @@
         <h2 class="section-title">The subsystems</h2>
         <p class="section-lede">
           fiefd is made of separate projects, each with its own repository and license, and each with one job.
-          Rather than merging them into one repository, fiefd will pin each to an exact, tested commit in a registry. In short: <strong>aiuse</strong> says which AI
-          capacity is free, <strong>djbclark-ade</strong> puts agents to work on it, <strong>sudo-secretspec</strong>
+          Rather than merging them into one repository, fiefd will pin each to an exact, tested commit in a registry. In short: <strong>aiuse</strong> says which paid AI
+          capacity is still unused, <strong>djbclark-ade</strong> puts agents to work on it, <strong>sudo-secretspec</strong>
           gives them credentials without exposing them, and <strong>tendcf</strong> turns approved changes into
           configured machines.
         </p>
@@ -193,14 +193,14 @@
               <h3><a href="https://github.com/frdminc/aiuse">aiuse</a></h3>
               <span class="kind">AI capacity</span>
             </header>
-            <p class="what">A terminal tool that checks every AI coding subscription you pay for and tells you which capacity to use before it resets and is lost.</p>
+            <p class="what">A terminal tool that checks the AI coding subscriptions and prepaid API balances you pay for, and tells you which capacity to use before it resets and is lost.</p>
             <ul>
               <li><code>aiuse</code> prints one table covering 5-hour, weekly, and monthly windows, showing how much is used, how much is left, time to reset, and pace.</li>
-              <li>Scores each pool from 0 to 99 by how much paid capacity is about to expire. <code>aiuse --json</code> and <code>aiuse suggest</code> give the same information to agents and routers.</li>
-              <li>Reads existing usage tools instead of scraping billing pages, and can get its keys through SecretSpec or sudo-secretspec.</li>
+              <li>Scores each pool from 0 to 99 by how urgently its paid capacity should be used before it resets. <code>aiuse --json</code>, <code>aiuse --available --json</code>, and <code>aiuse suggest</code> hand these readings to agents and routers.</li>
+              <li>Reads existing usage tools (cswap, CodexBar, tokscale, Paseo) and provider APIs; routine runs never open a browser, and only a few explicit refresh commands read a signed-in browser session. Keys can come from SecretSpec or sudo-secretspec.</li>
             </ul>
-            <p class="fit"><strong>In fiefd:</strong> tells the agent fleet which models it can afford to run right now.</p>
-            <p class="state"><span class="pill ok">Released</span> 5.10.0 on PyPI, a Homebrew tap, a Nix flake, and <code>.deb</code>. MIT.</p>
+            <p class="fit"><strong>In fiefd:</strong> tells the agent fleet which quota pools have headroom right now, so routing can spend paid capacity before it resets.</p>
+            <p class="state"><span class="pill ok">Released</span> on PyPI, a Homebrew tap, a Nix flake, and <code>.deb</code>. MIT.</p>
           </article>
 
           <article class="subsys" id="ade">
