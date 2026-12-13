@@ -261,7 +261,7 @@
           <div class="dep-group">
             <h3>Paseo plugins</h3>
             <ul>
-              <li><a class="dn" href="https://github.com/frdminc/paseo-baton">paseo-baton</a> <span class="up">fork of <a href="https://github.com/dennyferra/paseo-baton">dennyferra/paseo-baton</a></span><span class="dr">Writes a handoff document when an agent goes idle.</span></li>
+              <li><a class="dn" href="https://github.com/frdminc/paseo-baton">paseo-baton</a> <span class="up">fork of <a href="https://github.com/dennyferra/paseo-baton">dennyferra/paseo-baton</a></span><span class="dr">Saves a handoff when an agent goes idle and offers it as context fills. Our changes fix installation and handoff writing.</span></li>
               <li><a class="dn" href="https://github.com/frdminc/paseo-session-recovery">paseo-session-recovery</a> <span class="up">fork of <a href="https://github.com/sm1ee/paseo-session-recovery">sm1ee/paseo-session-recovery</a></span><span class="dr">Recovers interrupted Paseo sessions after a daemon restart. Our changes add native goal support for Pi, Antigravity, and Hermes.</span></li>
             </ul>
           </div>
@@ -269,7 +269,7 @@
             <h3>Configuration, secrets, and devices</h3>
             <ul>
               <li><a class="dn" href="https://github.com/frdminc/sudo-secretspec">sudo-secretspec</a> <span class="up">fork of <a href="https://github.com/cachix/secretspec">cachix/secretspec</a></span><span class="dr">Our privilege-separated secrets broker, described above.</span></li>
-              <li><a class="dn" href="https://github.com/frdminc/core">core</a> <span class="up">fork of <a href="https://github.com/cfengine/core">cfengine/core</a></span><span class="dr">CFEngine, the engine tendcf drives. Patches are kept as a tracked overlay and offered upstream.</span></li>
+              <li><a class="dn" href="https://github.com/frdminc/core">core</a> <span class="up">fork of <a href="https://github.com/cfengine/core">cfengine/core</a></span><span class="dr">CFEngine, the engine tendcf drives. We keep patches on an integration branch and offer selected fixes upstream.</span></li>
               <li><a class="dn" href="https://github.com/frdminc/libntech">libntech</a> <span class="up">fork of <a href="https://github.com/NorthernTechHQ/libntech">NorthernTechHQ/libntech</a></span><span class="dr">CFEngine's utility library, patched alongside core.</span></li>
               <li><a class="dn" href="https://github.com/frdminc/ShizukuPlus">ShizukuPlus</a> <span class="up">fork of <a href="https://github.com/Itsfitts/ShizukuPlus">Itsfitts/ShizukuPlus</a></span><span class="dr">Gives Android apps access to privileged APIs without root. We maintain fleet-specific changes and run our signed release on managed Android devices today.</span></li>
               <li><a class="dn" href="https://github.com/frdminc/Obtainium">Obtainium</a> <span class="up">fork of <a href="https://github.com/ImranR98/Obtainium">ImranR98/Obtainium</a></span><span class="dr">Android app updates straight from the source. Our build adds headless JSON fleet profiles and deep-link automation; the generic deep-link actions are proposed upstream.</span></li>
@@ -290,7 +290,7 @@
         <h2 class="section-title">External dependencies</h2>
         <p class="section-lede">
           Third-party software our subsystems use without carrying changes of our own. For a few of these (graft,
-          rtk, Firecrawl, CodexBar, and some Paseo plugins) we also keep a fork, but only for sending fixes upstream.
+          rtk, Firecrawl, and CodexBar) we also keep a fork, but only for sending fixes upstream.
           Thank you to everyone who builds and maintains these.
         </p>
         <div class="dep-grid">
@@ -298,7 +298,7 @@
             <h3>Agents and orchestration</h3>
             <ul>
               <li><a class="dn" href="https://github.com/earendil-works/pi">Pi</a><span class="dr">Terminal coding agent that djbclark-ade runs.</span></li>
-              <li><a class="dn" href="https://paseo.sh/plugins">Paseo plugins</a><span class="dr">Third-party plugins including Better Paseo, PR Radar, Herald, Skills, session guard, usage auto-resume, progress, switch provider, transcript search, workspace transfer, sidechat, reopen archived, forges, and Paseo Cafe.</span></li>
+              <li><a class="dn" href="https://paseo.sh/plugins">Paseo plugins</a><span class="dr">Third-party plugins including Better Paseo, PR Radar, Herald, Skills, session guard, usage auto-resume, progress, switch provider, transcript search, workspace transfer, sidechat, reopen archived, forges, and Paseo Cafe. We keep forks of some of these, and which source a host installs can vary.</span></li>
               <li><a class="dn" href="https://github.com/firecrawl/firecrawl">Firecrawl</a><span class="dr">Self-hosted web scraping and search for agents.</span></li>
               <li><a class="dn" href="https://www.npmjs.com/package/@nanonets/graft">graft</a><span class="dr">Code-context graph that agents query before reading files.</span></li>
               <li><a class="dn" href="https://github.com/rtk-ai/rtk">rtk</a><span class="dr">Shortens command output before agents see it.</span></li>
