@@ -52,7 +52,7 @@ Maintained in `manifests/topology.toml` (with upstream remotes, `fiefd-pin/<date
 
 - **Consolidate & Archive (After verifying git commit reachability on the survivor):**
   - `djbclark/secretspec-sqlite` -> fold issues `#1`–`#2` into `frdminc/sudo-secretspec`, then archive.
-  - `frdminc/ShizukuTendCF` -> finish porting delta + resolving `#26`/`#29`/`#30`/`#31`/`#44`/`#47` onto `frdminc/ShizukuPlus`, then archive.
+  - `frdminc/ShizukuTendCF` -> finish porting delta + resolving `#26`/`#29`/`#30`/`#31`/`#47` onto `frdminc/ShizukuPlus`, then archive.
   - `djbclark/claude-orchestration-skills`, `frdminc/ops-djbclark`, `frdminc/warpbuild-pilot` -> fold any unique docs/skills into `djbclark-ade`, then archive.
   - `frdminc/paseo-plugin-dann-workspace-accent` -> already disabled per `START-HERE`; leave archived/excluded.
 - **Borderline / Excluded Repos (Ruled Excluded, 2026-12-01, Ruling 6 in `docs/06`):**
@@ -82,7 +82,7 @@ Designing `fiefd` around today's snapshot alone would recreate overlap as projec
 - **Post-Queue Target State:** Low-latency secret mediation (`#9` closed; any future resident socket broker switching auth off `sudo` requires separate security review), cross-platform macOS/Debian/NixOS secret mediation, encrypted backups, and append-only audit shipping matching the shared `append-ledger` wire schema. Remains **explicitly installed/managed outside `fief` capsule teardown** (`ADE` Order 12 & `sudo-secretspec` privilege boundary).
 
 ### 3.5 Android Stack (`ShizukuPlus`, `ShizukuTendCF`, `Obtainium`, `handqa`; `AutoJs6` inactive)
-- **Active Plans & Queues:** `ShizukuTendCF` rebase completion (`PR #44` `github-ci-run` portability, issues `#26`, `#29`, `#30`, `#31`, `#47`); `Obtainium` headless `FleetProfileActivity.kt` / `FLEET_PROFILE.md`; `handqa` (`0.4.1+`) HITL overlay + MCP harness.
+- **Active Plans & Queues:** `ShizukuTendCF` rebase completion (issues `#26`, `#29`, `#30`, `#31`, `#47`); `Obtainium` headless `FleetProfileActivity.kt` / `FLEET_PROFILE.md`; `handqa` (`0.4.1+`) HITL overlay + MCP harness.
 - **Post-Queue Target State:** `ShizukuTendCF` merges cleanly into `ShizukuPlus` (with configurable/signed signer policy instead of hardcoded digests) and is archived; `ShizukuPlus`, `Obtainium`, and `tendcf-agent` align on one shared `fleet-profile.v1` JSON schema while `handqa` owns the shared Python ADB lock/target helper.
 
 ### 3.6 `paseo` & Paseo Plugins + CFEngine Forks (`CodexBar` is upstream-PR-only)
