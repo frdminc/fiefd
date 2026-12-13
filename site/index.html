@@ -120,7 +120,7 @@
           </li>
           <li class="active">
             <h3>Wave 1: First macOS canary</h3>
-            <p>Shared modules are being extracted, alongside <code>tendcf</code> Phase 1. That phase has three steps: signed dry-run on a Mac, a consent-gated canary on a throwaway Mac, then gated daily-driver apply for one user.</p>
+            <p>Shared modules are being extracted and the shared schemas repository has been created, alongside <code>tendcf</code> Phase 1. That phase has three steps: signed dry-run on a Mac, a consent-gated canary on a throwaway Mac, then gated daily-driver apply for one user.</p>
           </li>
           <li>
             <h3>Phase 2: Wider coverage</h3>
@@ -144,10 +144,17 @@
         <h2 class="section-title">The subsystems</h2>
         <p class="section-lede">
           fiefd is made of separate projects, each with its own repository and license, and each with one job.
-          fiefd pins tested versions of them together in its registry. In short: <strong>aiuse</strong> says which AI
+          Rather than merging them into one repository, fiefd will pin each to an exact, tested commit in a registry. In short: <strong>aiuse</strong> says which AI
           capacity is free, <strong>djbclark-ade</strong> puts agents to work on it, <strong>sudo-secretspec</strong>
           gives them credentials without exposing them, and <strong>tendcf</strong> turns approved changes into
           configured machines.
+        </p>
+
+        <p class="section-lede hub">
+          <strong>fiefd itself</strong> is the hub that ties them into one declaratively managed fleet. It holds the
+          registry, the profiles and docs that describe how the pieces fit together and roll out, and the shared
+          schemas. A single <code>fiefd</code> command-line tool is planned as the one entry point. The registry and
+          the CLI do not exist yet.
         </p>
 
         <div class="subsys-grid">
@@ -163,7 +170,7 @@
               <li>CFEngine applies the changes, with a small set of patches that are tracked and released.</li>
             </ul>
             <p class="fit"><strong>In fiefd:</strong> the engine everything else rides on.</p>
-            <p class="state"><span class="pill wip">In progress</span> The compiler, schemas, and a non-persisting preview exist. On-device apply and the consent prompt are being built in Phase 1. GPL-3.0-or-later.</p>
+            <p class="state"><span class="pill wip">In progress</span> The compiler, schemas, signed release verifier, non-persisting preview, and VM-tested apply path exist. Phase 1 canary hardening and the macOS owner-consent helper are in progress before first daily-driver use. GPL-3.0-or-later.</p>
           </article>
 
           <article class="subsys" id="secretspec">
@@ -224,7 +231,7 @@
           </a>
           <a class="card" href="https://github.com/frdminc/fiefd-schemas">
             <h3>fiefd-schemas</h3>
-            <p>Apache-2.0 wire-format schemas shared between the subsystems. Consumers vendor and lock them.</p>
+            <p>Apache-2.0 shared wire formats with test vectors: an append-only audit ledger, fleet profiles, and apply reports. Draft release v0.1.0; designed to be copied and locked rather than installed as a package.</p>
           </a>
         </div>
       </div>
