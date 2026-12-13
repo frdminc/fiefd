@@ -173,3 +173,18 @@ h3 { font-size: 1.1rem; margin: 0 0 0.4rem; }
 .pill.ok { background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brand); }
 .pill.wip { background: color-mix(in srgb, var(--accent) 18%, transparent); color: var(--accent); }
 .also-title { margin: 2.5rem 0 1rem; font: 600 1.25rem/1.2 var(--serif); }
+
+/* Forks and dependencies */
+.dep-grid { display: grid; gap: 1.25rem 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 26rem), 1fr)); }
+.dep-group h3 { font: 600 0.8rem/1 var(--font); text-transform: uppercase; letter-spacing: 0.1em; color: var(--accent); margin: 0 0 0.5rem; }
+.dep-group ul { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.dep-group li { padding: 0.6rem 0; border-bottom: 1px solid var(--line); display: grid; grid-template-columns: auto 1fr; column-gap: 0.75rem; row-gap: 0.15rem; align-items: baseline; }
+.dep-group .dn { font: 700 0.95rem/1.3 var(--mono); text-decoration: none; }
+.dep-group .up { font-size: 0.82rem; color: var(--muted); justify-self: end; text-align: right; }
+.dep-group .up a { color: var(--muted); }
+.dep-group .dr { grid-column: 1 / -1; color: var(--muted); font-size: 0.93rem; }
+@media (max-width: 40rem) {
+  .site-header { position: static; }
+  .dep-group li { grid-template-columns: 1fr; }
+  .dep-group .up { justify-self: start; text-align: left; }
+}
