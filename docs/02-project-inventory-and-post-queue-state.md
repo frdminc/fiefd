@@ -52,7 +52,7 @@ Maintained in `manifests/topology.toml` (with upstream remotes, `fiefd-pin/<date
 
 - **Consolidate & Archive (After verifying git commit reachability on the survivor):**
   - `djbclark/secretspec-sqlite` -> fold issues `#1`–`#2` into `frdminc/sudo-secretspec`, then archive.
-  - `frdminc/ShizukuTendCF` -> finish porting delta + resolving `#26`/`#29`/`#30`/`#31`/`#47` onto `frdminc/ShizukuPlus`, then archive.
+  - `frdminc/ShizukuTendCF` -> finish porting delta + resolving `#26`/`#29`/`#30`/`#31`/`#47` onto `frdminc/ShizukuPlus`, then archive. (2026-12-14: preparation staged, archive step on HOLD; see docs/05.)
   - `djbclark/claude-orchestration-skills`, `frdminc/ops-djbclark`, `frdminc/warpbuild-pilot` -> fold any unique docs/skills into `djbclark-ade`, then archive.
   - `frdminc/paseo-plugin-dann-workspace-accent` -> already disabled per `START-HERE`; leave archived/excluded.
 - **Borderline / Excluded Repos (Ruled Excluded, 2026-12-01, Ruling 6 in `docs/06`):**
