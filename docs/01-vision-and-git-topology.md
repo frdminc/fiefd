@@ -11,7 +11,9 @@ Across our public `frdminc/*` and personal-account repositories, ~15 active firs
 
 ---
 
-## 2. Naming: `fiefd` — *Freedom Included Electronics Fleet, Declarative*
+## 2. Naming: `fiefd` — *Freedom Included: Effortless, Flexible Devices*
+
+> **Superseded expansion (2026-12-18):** the public expansion is now **Freedom Included: Effortless, Flexible Devices** (said "Fief Dee"), with the tagline **"AI that tends all your software on all your devices."** "Declarative" was too technical for the intended audiences. The name `fiefd`, the CLI and the PyPI package are unchanged. The 2026-12-01 evaluation below is kept as history; see [06 §6 row 20](06-frontier-consults-and-open-questions.md).
 
 The repository, CLI command, and PyPI package are ruled (`2026-12-01`) as **`fiefd`**, expanding **`frdminc/fiefd`** as **Freedom Included Electronics Fleet, Declarative** (preserving the `frdminc` — *Freedom Included* — identity across macOS, Linux, and unrooted Android hardware).
 

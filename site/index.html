@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>fiefd — Freedom Included Electronics Fleet, Declarative</title>
-  <meta name="description" content="fiefd sets up your Macs, Linux boxes, and Android phones from one declared, signed configuration. It runs on the device itself, with no virtual machines, and you approve every change.">
+  <title>fiefd — AI that tends all your software on all your devices</title>
+  <meta name="description" content="fiefd is AI that tends all your software on all your devices, from one description of how you like things. You decide how much it checks in, changes come with Undo, and Free Software lets you go further.">
   <meta name="color-scheme" content="light dark">
-  <meta property="og:title" content="fiefd — your fleet, declared">
-  <meta property="og:description" content="Host-native, signed, owner-consented configuration for your Macs, Linux boxes, and Android phones. No VMs.">
+  <meta property="og:title" content="fiefd — AI that tends all your software on all your devices">
+  <meta property="og:description" content="Less fiddling, Undo built in. With Free Software, change how things work, keep those changes working, and share considered fixes with the people who make it.">
   <meta property="og:url" content="https://fiefd.com/">
   <meta property="og:type" content="website">
   <link rel="canonical" href="https://fiefd.com/">
@@ -37,19 +37,27 @@
   <main id="main">
     <section class="hero">
       <div class="wrap">
-        <p class="eyebrow">Freedom Included Electronics Fleet, Declarative</p>
-        <h1>Your fleet, declared.<br><span class="accent">Set up on the device itself. No VMs.</span></h1>
+        <p class="eyebrow">Freedom Included: Effortless, Flexible Devices</p>
+        <h1>AI that tends all your software<br><span class="accent">on all your devices.</span></h1>
         <p class="lede">
-          fiefd sets up your Macs, Linux boxes, and Android phones from one declared configuration.
-          Like Docker Compose, you describe what you want and get clean teardown. The difference:
-          everything lands directly on the host. Every change is compiled ahead of time, signed,
-          and applied only after <strong>you</strong> approve it.
+          Less fiddling, Undo built in. With <strong>Free Software</strong>, change how things work,
+          keep those changes working, and share considered fixes with the people who make it.
         </p>
         <div class="cta">
           <a class="btn primary" href="https://github.com/frdminc/fiefd">Read the plan on GitHub</a>
           <a class="btn" href="https://github.com/frdminc/tendcf">Explore tendcf</a>
         </div>
-        <p class="note">Early stage: architecture is settled and the first macOS canary is being prepared. Nothing here is ready for daily use yet.</p>
+        <p class="note">Early stage: architecture is settled and the first canary is being prepared. Nothing here is ready for daily use yet, and this page describes where fiefd is going.</p>
+      </div>
+    </section>
+
+    <section class="plain">
+      <div class="wrap">
+        <p class="section-lede">
+          <strong>For everyone else in the house:</strong> tell it once how you like things. You decide how much it
+          checks in, changes come with Undo, and Free Software keeps it yours. It works with any AI model you can
+          reach through the usual standard interfaces, including open-weights models running on your own machine.
+        </p>
       </div>
     </section>
 
@@ -65,7 +73,7 @@
         </article>
         <article>
           <h2>You stay in charge</h2>
-          <p>Privilege is decided by the device-side validator, never by the proposer. Changes need your consent, which can't be forged. Anything inconclusive fails closed.</p>
+          <p>You decide everything, including how much the AI may decide for you. By default, a change that looks destructive stops and asks you in plain English; you can turn that off. The device checks every change itself, never trusting the AI's own word, and anything inconclusive fails closed.</p>
         </article>
       </div>
     </section>
@@ -73,7 +81,7 @@
     <section id="how" class="how">
       <div class="wrap">
         <h2 class="section-title">How it works</h2>
-        <p class="section-lede">Every change goes through the same four stages, so the bytes you approve are the bytes that get applied.</p>
+        <p class="section-lede">Like Docker Compose, you describe what you want and get clean teardown. The difference: everything lands directly on the device, with no virtual machines. Every change goes through the same four stages, so the bytes that were approved are the bytes that get applied.</p>
         <ol class="steps">
           <li>
             <h3>Compile</h3>
@@ -85,7 +93,7 @@
           </li>
           <li>
             <h3>Validate &amp; consent</h3>
-            <p><code>tendcf-validate</code> checks the signature against a protected local baseline. It shows you what would change and refuses anything you haven't approved.</p>
+            <p><code>tendcf-validate</code> checks the signature against a protected local baseline and shows what would change. It applies only changes approved by you or by an AI key you enrolled, and its default safeguards stop and ask you in plain English when a change looks destructive.</p>
           </li>
           <li>
             <h3>Converge</h3>
@@ -165,10 +173,10 @@
               <h3><a href="https://github.com/frdminc/tendcf">tendcf</a></h3>
               <span class="kind">Configuration engine</span>
             </header>
-            <p class="what">Configuration management for a mixed, sometimes-offline fleet of Macs, Linux machines, and Android phones. AI agents write most of the changes, and the owner of each device reads them in plain language and can refuse them.</p>
+            <p class="what">Configuration management for a mixed, sometimes-offline fleet of Macs, Linux machines, and Android phones. AI agents write most of the changes. The owner of each device decides how much the AI may approve on its own, and default safeguards stop and ask in plain English when a change looks destructive.</p>
             <ul>
               <li><code>tendcf compile</code> turns a site description (YAML, or Nix through a frontend plugin) into one canonical Goal File per machine, with conflicts checked before anything ships.</li>
-              <li><code>tendcf-validate</code> checks the signature and asks for the owner's consent before applying anything. It can also show a preview without saving anything.</li>
+              <li><code>tendcf-validate</code> checks the signature and that the owner, or an AI key the owner enrolled, approved the change before applying anything. It can also show a preview without saving anything.</li>
               <li>CFEngine applies the changes, with a small set of patches that are tracked and released.</li>
             </ul>
             <p class="fit"><strong>In fiefd:</strong> the engine everything else rides on.</p>
@@ -352,7 +360,7 @@
         <h2 class="section-title">Ground rules</h2>
         <ul class="rules">
           <li><strong>Fail closed.</strong> An inconclusive check never counts as a pass.</li>
-          <li><strong>No self-approval.</strong> Synthesized or repaired proposals never auto-approve.</li>
+          <li><strong>No self-approval.</strong> An AI never widens its own authority or turns off its own safeguards; only the owner can.</li>
           <li><strong>Secrets by name only.</strong> Configuration names credentials. It never contains them.</li>
           <li><strong>Honest boundaries.</strong> The same user ID is not a sandbox. When something must be truly disposable, use a microVM.</li>
           <li><strong>Free software.</strong> Every component keeps its own license: GPL-3.0-or-later, Apache-2.0, or MIT, laid out per REUSE.</li>
@@ -363,7 +371,7 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <p>fiefd is a <a href="https://github.com/frdminc">Freedom Included</a> project. Source and documentation live at <a href="https://github.com/frdminc/fiefd">github.com/frdminc/fiefd</a>.</p>
+      <p>fiefd (say “Fief Dee”: Freedom Included, Effortless, Flexible Devices) is a <a href="https://github.com/frdminc">Freedom Included</a> project. Source and documentation live at <a href="https://github.com/frdminc/fiefd">github.com/frdminc/fiefd</a>.</p>
       <p>Found a security issue? Report it through <a href="https://github.com/frdminc/fiefd/security/advisories/new">private vulnerability reporting</a>.</p>
     </div>
   </footer>
