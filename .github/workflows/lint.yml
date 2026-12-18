@@ -50,7 +50,7 @@ jobs:
               "docs/01-vision-and-git-topology.md",
               "docs/02-project-inventory-and-post-queue-state.md",
               "docs/03-deduplication-and-shared-submodules.md",
-              "docs/04-vmless-config-management.md",
+              "docs/04-host-native-config-management.md",
               "docs/05-project-change-recommendations-and-migration.md",
               "docs/06-frontier-consults-and-open-questions.md",
           ]
