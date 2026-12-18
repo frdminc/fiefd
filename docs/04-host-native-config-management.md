@@ -1,4 +1,6 @@
-# 04 — Soup-to-Nuts VM-Less Host-Native Configuration Management ("Docker Without Virtual Machines")
+# 04 — Soup-to-Nuts Host-Native Configuration Management (Virtual Machines Optional)
+
+> **Ruling (2026-12-18, `docs/06` §6 row 21):** fiefd will support virtual machines as an option, so it must never claim "no VMs" or "VM-less". Host-native modules are the default path and need no VM. The selling point is low RAM and disk use compared with Docker Desktop, Podman and Kiri, not the absence of VMs. "VMs aren't required" is fine as supporting copy, but not as a headline. Historical consult text below may still say "VM-less"; read it as "host-native, no VM required".
 
 ## 1. The Goal & Mental Model (`frdminc/djbclark-ade#1177`)
 
@@ -112,9 +114,9 @@ Schema `v11` (`artifact-tree`, `file`, `symlink`, `link-writer`) and an ephemera
 
 ---
 
-## 6. VM-Less Security & Isolation Boundaries (Honest Summary)
+## 6. Host-Native Security & Isolation Boundaries (Honest Summary)
 
-| Isolation Axis | Container / VM Mechanism | VM-Less `fiefd` + `tendcf` Mechanism | Honest Residual Gap |
+| Isolation Axis | Container / VM Mechanism | Host-native `fiefd` + `tendcf` Mechanism | Honest Residual Gap |
 |---|---|---|---|
 | **Secrets** | `.env` / mounted inside container. | `sudo-secretspec` external broker (`sudo-secretspec run --reason ...` + fail-closed audit). | Child process still receives secret in env; broker currently authenticates calling UID via `sudoers`. |
 | **Filesystem Writes** | OverlayFS rootfs. | macOS `sandbox-exec` / agent `denyRead`; Linux `systemd` `ProtectSystem=strict` + `Landlock`/`seccomp`; Android UID + `--user N`. | Interactive same-UID tools share user home permissions unless wrapped in OS sandbox. |
