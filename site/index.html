@@ -65,7 +65,7 @@
       <div class="wrap grid three">
         <article>
           <h2>Host-native</h2>
-          <p>Get container-style modules for your tools, agents, and dotfiles without the RAM overhead of a hypervisor. Your system services, desktop, Touch ID prompts, and phones all keep working normally.</p>
+          <p>Get container-style modules for your tools, agents, and dotfiles, installed directly on the device. Your system services, desktop, Touch ID prompts, and phones all keep working normally.</p>
         </article>
         <article>
           <h2>Compiled &amp; signed</h2>
@@ -81,7 +81,7 @@
     <section id="how" class="how">
       <div class="wrap">
         <h2 class="section-title">How it works</h2>
-        <p class="section-lede">Like Docker Compose, you describe what you want and get clean teardown. The difference: everything lands directly on the device, with no virtual machines. Every change goes through the same four stages, so the bytes that were approved are the bytes that get applied.</p>
+        <p class="section-lede">Like Docker Compose, you describe what you want and get clean teardown. The difference: everything lands directly on the device. Every change goes through the same four stages, so the bytes that were approved are the bytes that get applied.</p>
         <ol class="steps">
           <li>
             <h3>Compile</h3>
@@ -100,6 +100,7 @@
             <p>Verified bytes are staged and re-checked, then applied by CFEngine: as root for system scope, or as an unprivileged <code>cf-agent</code> for user scope. If activation fails before the health check passes, the change reverts on its own.</p>
           </li>
         </ol>
+        <p class="note"><strong>Virtual machines are optional.</strong> fiefd will support them, but never requires one, which helps on a computer without much memory or disk to spare. On a Mac, Docker Desktop and Podman run every container inside a Linux virtual machine that sets aside its own memory and a disk image that keeps growing. Kiri keeps that machine small and lets it sleep, but each container image still carries its own copy of Linux. A fiefd module installs directly on the device, uses what is already there, and can still reach your desktop and Touch ID.</p>
       </div>
     </section>
 
@@ -126,7 +127,7 @@
         <ol class="timeline">
           <li class="done">
             <h3>Wave 0: Architecture</h3>
-            <p>Topology, VM-less design, and the owner's rulings are complete.</p>
+            <p>Topology, host-native design, and the owner's rulings are complete.</p>
           </li>
           <li class="active">
             <h3>Wave 1: First macOS canary</h3>
