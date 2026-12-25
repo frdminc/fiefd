@@ -1,0 +1,80 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.1.json",
+  "version": "v1.1.1",
+  "entity": {
+    "type": "group",
+    "role": "owner",
+    "name": "Freedom Included",
+    "email": "djbclark@freedomincluded.llc",
+    "description": "Freedom Included makes fiefd: Free Software that uses AI to set up and look after all the software on all of a person's devices, from one description of how they like things. It works with any AI model, including local open-weights models. Funding pays for development, above all the AI tokens our human-directed, AI-assisted development uses.",
+    "webpageUrl": {
+      "url": "https://github.com/frdminc"
+    }
+  },
+  "projects": [
+    {
+      "guid": "fiefd",
+      "name": "fiefd",
+      "description": "AI that tends all your software on all your devices. One description of how you like things; you decide how much it checks in; changes come with Undo. With Free Software, change how things work, keep those changes working, and share considered fixes with the people who make it.",
+      "webpageUrl": {
+        "url": "https://github.com/frdminc/fiefd"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/frdminc/fiefd"
+      },
+      "licenses": ["spdx:GPL-3.0-or-later"],
+      "tags": ["configuration-management", "ai", "devops", "privacy", "security"]
+    },
+    {
+      "guid": "tendcf",
+      "name": "tendcf",
+      "description": "The configuration engine under fiefd. It compiles one description into exact, signed per-device files, checks them on the device before anything changes, applies them with CFEngine, and reverts on failed health checks. Anything inconclusive fails closed.",
+      "webpageUrl": {
+        "url": "https://github.com/frdminc/tendcf"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/frdminc/tendcf"
+      },
+      "licenses": ["spdx:GPL-3.0-or-later"],
+      "tags": ["configuration-management", "security", "cfengine"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/frdminc",
+        "description": "GitHub Sponsors (one-time or monthly)."
+      },
+      {
+        "guid": "liberapay",
+        "type": "payment-provider",
+        "address": "https://liberapay.com/frdminc",
+        "description": "Liberapay recurring donations (no platform fee)."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "any-amount",
+        "status": "active",
+        "name": "Support fiefd",
+        "description": "Any amount, once or monthly. Everything stays Free Software; supporting gets you nothing that others lack.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "monthly",
+        "channels": ["github-sponsors", "liberapay"]
+      },
+      {
+        "guid": "dev-compute",
+        "status": "active",
+        "name": "Development compute (AI tokens)",
+        "description": "Covers a year of AI model usage for development, testing and verification of fiefd and tendcf.",
+        "amount": 0,
+        "currency": "USD",
+        "frequency": "yearly",
+        "channels": ["github-sponsors", "liberapay"]
+      }
+    ]
+  }
+}
