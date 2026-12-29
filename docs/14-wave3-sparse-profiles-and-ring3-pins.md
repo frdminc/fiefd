@@ -143,6 +143,7 @@ sparse_mode = "cone"
 paths = [
   "docs",
   "manifests",
+  "site",
 ]
 
 # Standalone sibling checkouts (resolved from manifests/topology.toml; never submodules).
@@ -223,7 +224,7 @@ Notes on contract rules:
 ```bash
 # 1. Partial cone-mode clone (use full clone without --filter=blob:none in offline CI)
 git clone --filter=blob:none --no-checkout --sparse https://github.com/frdminc/fiefd.git
-git -C fiefd sparse-checkout set --cone docs manifests
+git -C fiefd sparse-checkout set --cone docs manifests site
 git -C fiefd checkout main
 
 # 2. Enable per-worktree config ONCE on the shared repository
@@ -231,10 +232,10 @@ git -C fiefd config extensions.worktreeConfig true
 
 # 3. Create isolated linked worktrees with independent cones (no --worktree flag exists)
 git -C fiefd worktree add -b slice-ade ../wt-ade main
-git -C ../wt-ade sparse-checkout set --cone docs manifests projects/paseo-runner packages/fief-paseo-runtime
+git -C wt-ade sparse-checkout set --cone docs manifests projects/paseo-plugin-questions-please projects/paseo-runner packages/fief-paseo-runtime
 
 git -C fiefd worktree add -b slice-android ../wt-android main
-git -C ../wt-android sparse-checkout set --cone docs manifests projects/android-text-integrated-icons
+git -C wt-android sparse-checkout set --cone docs manifests projects/android-text-integrated-icons
 ```
 
 Never pass `--recurse-submodules` with sparse checkouts, and never run `git stash` across linked worktrees ([AGENTS.md](../AGENTS.md) lines 42, 60; [docs/01](01-vision-and-git-topology.md) lines 107–116).
@@ -243,10 +244,11 @@ Never pass `--recurse-submodules` with sparse checkouts, and never run `git stas
 
 Executed in a disposable temp directory (bare origin + `--filter=blob:none --no-checkout --sparse` clone + two linked worktrees, deleted immediately afterward) using **`git version 2.56.1`**:
 
-- **(a) Independent cone isolation without cross-talk:**
+- **(a) Original cone isolation test (before the profile corrections):**
   - `main_clone` (`sparse-checkout list`: `['docs', 'manifests']`) materialized `AGENTS.md`, `README.md`, `docs/01.md`, `manifests/profiles/minimal.toml`, `manifests/topology.toml` — excluding `site/index.html`, `projects/*`, and `packages/*`.
   - `wt_ade` (`sparse-checkout list`: `['docs', 'manifests', 'packages/fief-paseo-runtime', 'projects/paseo-runner']`) materialized `projects/paseo-runner/index.js` and `packages/fief-paseo-runtime/lib.js`, and did **not** materialize `projects/android-text-integrated-icons/app.py`.
   - `wt_android` (`sparse-checkout list`: `['docs', 'manifests', 'projects/android-text-integrated-icons']`) materialized `projects/android-text-integrated-icons/app.py`, and did **not** materialize `projects/paseo-runner/index.js`.
+- **Corrected fixture (2026-12-29):** Include `site/index.html` in the minimal checkout and `projects/paseo-plugin-questions-please/index.js` alongside the runner and runtime in the ADE checkout. Check each cone against its profile and confirm the Android checkout excludes the plugin.
 - **Per-worktree storage check (`extensions.worktreeConfig = true`):**
   - Primary checkout `core.sparseCheckout` stayed unset (`''`) while a linked worktree stored `sparseCheckout = true` and `sparseCheckoutCone = true` in its own `config.worktree` and its cone patterns (`/*`, `!/*/`, `/a/`, `/manifests/`) in its own `info/sparse-checkout`.
   - Confirmed non-existent flag rejection on `git version 2.56.1`: `git sparse-checkout set --cone --worktree manifests` exited `129` with `error: unknown option 'worktree'`.
@@ -273,7 +275,18 @@ For each pinned entry `(url, base_branch, pin_tag, pinned_sha)` in `manifests/to
 1. **Allowlist check (fail closed):** Read the trusted URL allowlist from the **base branch** (`origin/main`), never from the PR head commit. Reject any `url` not present verbatim in the allowlist (and reject non-HTTPS schemes in production CI).
 2. **Remote ref query:** Run `git ls-remote <url> refs/heads/<base_branch> refs/tags/<pin_tag> refs/tags/<pin_tag>^{}`. Fail closed if `refs/heads/<base_branch>` is absent or if `refs/tags/<pin_tag>` is absent.
 3. **Exact commit resolution:** Peel annotated tags using `refs/tags/<pin_tag>^{}` when present (falling back to `refs/tags/<pin_tag>` for lightweight tags). Fail closed unless the peeled 40-hex commit SHA equals `pinned_sha`.
-4. **Reachability check:** In a fresh bare scratch repository (no shared alternates, no `--filter=blob:none`, full commit graph needed for ancestry — shallow fetch can yield false negatives), fetch `refs/heads/<base_branch>` and `refs/tags/<pin_tag>` and run `git merge-base --is-ancestor <pinned_sha> refs/remotes/check/<base_branch>`. Fail closed on any non-zero exit code.
+4. **Verify the fetched snapshot:** In a fresh bare repository with no alternates or shallow history, use the following commands with validated branch and tag names and the allowlisted URL. Stop on any failure. Require the fetched tag to resolve to the pinned commit before checking ancestry. This also catches a tag moved between discovery and fetch.
+
+   ```bash
+   set -eu
+   git fetch --no-tags "$url" \
+     "refs/heads/$base_branch:refs/remotes/check/$base_branch" \
+     "refs/tags/$pin_tag:refs/tags/$pin_tag"
+   fetched_pin=$(git rev-parse --verify "refs/tags/$pin_tag^{commit}")
+   test "$fetched_pin" = "$pinned_sha"
+   git merge-base --is-ancestor "$fetched_pin" "refs/remotes/check/$base_branch"
+   ```
+
 5. **Aggregator gate:** Run under the always-run aggregator check pattern ([docs/01](01-vision-and-git-topology.md) line 123) so path-filtered skips never wedge required branch-protection checks.
 
 *(Because `git ls-remote` + `git fetch` across many third-party forks require outbound network access, keep this check in a dedicated workflow job with `permissions: { contents: read }`, `persist-credentials: false`, SHA-pinned actions, and zero write tokens — never mixing untrusted remote git output into privileged steps.)*
