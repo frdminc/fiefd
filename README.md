@@ -69,8 +69,13 @@ For linked worktrees, enable `git -C fiefd config extensions.worktreeConfig true
 | [docs/04-host-native-config-management.md](docs/04-host-native-config-management.md) | Soup-to-nuts host-native architecture (Compose-like modules installed directly on the device, far lighter on RAM and disk than Docker Desktop, Podman or Kiri; VMs optional), validator-held privilege, and minimal State-1 capsule scope |
 | [docs/05-project-change-recommendations-and-migration.md](docs/05-project-change-recommendations-and-migration.md) | Concrete per-project recommendations (`tendcf`, `djbclark-ade`, `aiuse`, `sudo-secretspec`, Android, `paseo`) & Waves 0–5 |
 | [docs/06-frontier-consults-and-open-questions.md](docs/06-frontier-consults-and-open-questions.md) | Provenance & synthesis of 2 non-Gemini frontier consults (Claude Fable 5.2 & Grok 4.7) + 2026-12-10 monorepo/schemas consults (Codex gpt-6.2-astra & Claude Mythos 5.2) + settled `/steps` rulings (`1`–`10`, amended Ruling 1, rows `16`–`18`) |
+| [docs/12-wave1-prerequisites-and-shared-modules.md](docs/12-wave1-prerequisites-and-shared-modules.md) | Wave 1 prerequisite status, shared-module decisions, and archive holds |
+| [docs/13-wave2-registry-pins-and-leaf-imports.md](docs/13-wave2-registry-pins-and-leaf-imports.md) | Wave 2 registry-first plan and conditional leaf imports |
+| [docs/14-wave3-sparse-profiles-and-ring3-pins.md](docs/14-wave3-sparse-profiles-and-ring3-pins.md) | Wave 3 sparse profiles and Ring 3 pin verification |
 | [SECURITY.md](SECURITY.md) | Vulnerability reporting (GitHub Private Vulnerability Reporting) and repository trust boundaries |
 | [site/](site/) | Static [fiefd.com](https://fiefd.com) website (plain HTML/CSS, no JS); deployed to GitHub Pages by [`.github/workflows/pages.yml`](.github/workflows/pages.yml) on `site/**` pushes to `main`. DNS for the bare domain and `www` is managed in Cloudflare |
+
+Documents 07–11 are reserved for unpublished draft work; their numbers are intentionally not reused.
 
 ## Execution Trackers
 
