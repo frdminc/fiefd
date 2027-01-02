@@ -1,4 +1,4 @@
-# SPDX-FileCopyrightText: 2026 Freedom Included / Daniel Joseph Barnhart Clark
+# SPDX-FileCopyrightText: 2027 Freedom Included LLC
 # SPDX-License-Identifier: CC0-1.0
 #
 # REUSE 3.x licensing metadata for the fiefd hub (https://reuse.software/spec-3.3/).
@@ -14,11 +14,11 @@ version = 1
 
 [[annotations]]
 path = ["*", ".github/**", "docs/**", "site/**"]
-SPDX-FileCopyrightText = "2026 Freedom Included / Daniel Joseph Barnhart Clark"
+SPDX-FileCopyrightText = "2027 Freedom Included LLC"
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
 # Trivial configuration with no creative content.
 [[annotations]]
 path = [".gitignore", ".ignore", ".github/CODEOWNERS"]
-SPDX-FileCopyrightText = "2026 Freedom Included / Daniel Joseph Barnhart Clark"
+SPDX-FileCopyrightText = "2027 Freedom Included LLC"
 SPDX-License-Identifier = "CC0-1.0"

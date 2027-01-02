@@ -4,7 +4,7 @@
 - **As-of date:** `2026-12-20`
 - **Repository baseline:** [`frdminc/fiefd` `main` at `7bb4ef0`](https://github.com/frdminc/fiefd/tree/7bb4ef0801532d38301175e92ff071b593557ff2). Inventory and numbered source references are historical; recheck live policy and readiness before any execution.
 - **Status:** Documentation record and live quiesce/readiness inventory. This document does **not** execute any `git filter-repo` import, does **not** create `manifests/topology.toml` (Wave 3, [`#4`](https://github.com/frdminc/fiefd/issues/4)), does **not** edit issue `#3`, and does **not** modify any sibling repository.
-- **License:** Covered by [`../REUSE.toml`](../REUSE.toml) (`docs/**` → `GPL-3.0-or-later`, copyright `2026 Freedom Included / Daniel Joseph Barnhart Clark`).
+- **License:** Covered by [`../REUSE.toml`](../REUSE.toml) (`docs/**` → `GPL-3.0-or-later`, copyright `2027 Freedom Included LLC`).
 - **Governing authorities:**
   - [`06-frontier-consults-and-open-questions.md`](06-frontier-consults-and-open-questions.md) §5 Ruling 1 (amended `2026-12-10`), §6 rows `16`–`18`, and "Why MODIFY (row 17), in brief"
   - [`05-project-change-recommendations-and-migration.md`](05-project-change-recommendations-and-migration.md) §0, §1.1–1.2, §1.6, and §2 Wave 2
